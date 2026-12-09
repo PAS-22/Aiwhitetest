@@ -69,6 +69,32 @@ Surse: rapoartele Wise Guy Reports și Coherent Market Insights; paginile Trustp
 - **Parteneriate** cu creatori de conținut din educație și dezvoltare personală, cu cod de afiliere.
 - **Diferențiator de încredere**: interval de încredere și explicația metodei. Majoritatea concurenților promit „IQ 140+” fără nicio bază.
 
+## 5b. Ce face aplicația să fie recomandată (motoare de creștere)
+
+Oamenii recomandă un produs din trei motive: îi face să arate bine, îi ajută cu adevărat sau e o provocare de jucat cu alții. Aplicația are acum câte un mecanism pentru fiecare:
+
+| Mecanism | De ce funcționează | Ce e construit în v3 |
+|---|---|---|
+| **Imaginea de distribuit** | Rezultatul arată bine pe Instagram sau WhatsApp și pune o întrebare provocatoare („Tu cât de bine știi când ai dreptate?”) | ✅ Imagine 1080×1350 generată pe loc, cu buton de distribuire |
+| **Duel cu un prieten** | Fiecare jucător aduce încă unul. Câștigă calibrarea, nu doar viteza: e nou și greu de păcălit | ✅ Cod de duel, 10 întrebări identice pentru ambii, scor din maximum 120 |
+| **Provocarea zilei** | Un motiv să revii zilnic și un subiect de discuție („tu cât ai făcut azi?”) | ✅ 3 întrebări pe zi, aceleași pentru toată lumea |
+| **Învățare reală** | Oamenii recomandă ce i-a ajutat, nu doar ce i-a amuzat | ✅ Indicii în trepte, „explică-ți singur”, jurnalul greșelilor, recapitulare spațiată, 11 lecții |
+| **Onestitatea** | Într-o piață plină de capcane de abonament, încrederea e un avantaj | ✅ Interval de încredere, surse citate, fără promisiuni de „+20 IQ” |
+| **Instalare pe telefon** | O iconiță pe ecran înseamnă revenire | ✅ Aplicație instalabilă (PWA), merge și fără internet |
+
+### Ce urmează pentru creștere
+1. **Kit pentru profesori:** o lecție de 45 de minute despre metacogniție, cu fișă de lucru și duel pe clasă. Profesorii sunt cei mai buni ambasadori: un profesor aduce 25–30 de elevi.
+2. **Clasament de calibrare** (nu de IQ) pe săptămână, cu pseudonim. Stimulează revenirea fără să eticheteze pe nimeni.
+3. **Program de recomandare:** cine aduce 3 prieteni primește raportul complet gratuit.
+4. **Conținut scurt zilnic** din provocarea zilei: un video de 20 de secunde cu matricea și „câți rezolvă?”.
+5. **Parteneriate cu creatori** din educație, psihologie și dezvoltare personală, cu cod de duel personalizat.
+
+### Ce măsurăm (indicatori)
+- **Rata de finalizare a testului**: ținta peste 60% din cei care încep.
+- **Revenirea a doua zi și după 7 zile**: ținta peste 25%, respectiv peste 10%.
+- **Rata de distribuire**: câți dintre cei care termină testul creează imaginea sau un duel.
+- **Coeficientul viral**: câți utilizatori noi aduce, în medie, fiecare utilizator. Peste 0,3 înseamnă că reclamele plătite devin mult mai ieftine.
+
 ## 6. Cum facem bani
 
 Model recomandat: **freemium**, adică testul gratuit și profunzimea plătită.
@@ -95,7 +121,8 @@ Model recomandat: **freemium**, adică testul gratuit și profunzimea plătită.
 ## 8. Pașii următori, în ordine
 
 1. ✅ **v1**: test adaptiv cu 20 de itemi, 5 domenii, scor metacognitiv, rezultat distribuibil.
-1. ✅ **v2** (acest repo): mediu de învățare: rezolvări pas cu pas pentru fiecare întrebare, plan personal de dezvoltare, antrenament adaptiv cu feedback imediat la încredere, 9 lecții, pagină de progres cu serie zilnică.
+1. ✅ **v2**: mediu de învățare: rezolvări pas cu pas pentru fiecare întrebare, plan personal de dezvoltare, antrenament adaptiv cu feedback imediat la încredere, 9 lecții, pagină de progres cu serie zilnică.
+1. ✅ **v3** (acest repo): indicii în trepte, „explică-ți singur”, jurnalul greșelilor, recapitulare spațiată, estimări 90%, provocarea zilei, duel, imagine de distribuit, aplicație instalabilă, raport săptămânal, 11 lecții.
 2. Domeniu propriu + hosting (GitHub Pages sau Netlify, gratuit) + analytics care respectă GDPR (Plausible).
 3. Backend minim (Supabase sau Firebase) pentru colectarea anonimă a răspunsurilor, cu consimțământ.
 4. Plată (Stripe) pentru raportul complet.
