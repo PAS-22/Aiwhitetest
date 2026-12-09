@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antrenor de logică</title>
+<meta name="claude:search" content="Prototip de aplicație de antrenament pentru logică: răspunzi la întrebări de serii numerice, procente, silogisme, ceas, tipare și probabilitate. La fiecare greșeală primești un indiciu și încă o încercare, apoi o explicație vizuală pas cu pas, de ce e greșită fiecare variantă, un sfat și harta punctelor slabe. Arată ca un caiet de matematică cu pixul roșu al profesorului; e un fel de test IQ sau quiz educativ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, warm and encouraging, clear working parts
+   IDEA a squared maths notebook corrected by a teacher's red pen and a yellow highlighter
+   PICTURE the question card on squared paper with a large drawing that animates step by step into the solution
+   COLOUR white paper with blue grid, deep ink blue, red pen accent, yellow highlighter, green tick
+   TYPE Lexend for text, Caveat for the teacher's handwritten notes
+   LAYOUT laptop: notebook card wide left, skill map and review list right; phone: title, card, options, then progress */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1520);--grid:light-dark(#dce8f7,#1d2a3c);--ink:light-dark(#14213d,#e8edf5);--soft:light-dark(#55607a,#9aa7bd);--pen:light-dark(#d62828,#ff6b6b);--hi:light-dark(#ffe066,#8a6d00);--ok:light-dark(#1f8a5b,#4cd39a);--panel:light-dark(#f4f8fd,#162031);--line:light-dark(#c9d6e8,#2a3a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px max(4vw,16px);border-bottom:2px solid var(--ink)}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.stats{display:flex;gap:18px;flex-wrap:wrap}
+.stat{text-align:right}.stat b{display:block;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--soft)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;padding:24px max(4vw,16px);max-width:1280px;margin:0 auto}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border:2px solid var(--ink);border-radius:6px;padding:clamp(16px,3vw,28px);position:relative}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.tag{background:var(--ink);color:var(--bg);padding:2px 10px;border-radius:99px;font-size:13px}
+.q{font-size:clamp(19px,2.4vw,24px);line-height:1.3;font-weight:500;margin:12px 0 8px;text-wrap:balance}
+.q mark{background:var(--hi);color:inherit;padding:0 4px}
+.fig{width:100%;aspect-ratio:600/230;max-height:300px;margin:6px 0 10px}
+.fig svg{width:100%;height:100%;display:block}
+svg text{font-family:Lexend,sans-serif;fill:var(--ink)}
+svg .hand{font-family:Caveat,cursive;fill:var(--pen);font-size:30px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{font:inherit;color:var(--ink);text-align:left;background:var(--bg);border:2px solid var(--ink);border-radius:6px;padding:12px 14px;min-height:52px;cursor:pointer;display:flex;gap:10px;align-items:center;transition:transform .15s}
+.opt:hover:not(:disabled){transform:translateY(-2px);box-shadow:3px 3px 0 var(--ink)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt.bad{border-color:var(--pen);color:var(--pen);text-decoration:line-through;text-decoration-thickness:2px}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt:disabled{cursor:default}
+.note{font-family:Caveat,cursive;color:var(--pen);font-size:26px;line-height:1.15;margin:14px 0 4px}
+.hint{border-left:4px solid var(--hi);background:color-mix(in srgb,var(--hi) 30%,var(--bg));padding:10px 14px;margin:12px 0;border-radius:0 6px 6px 0}
+.ex{margin-top:16px;border-top:2px dashed var(--line);padding-top:12px}
+.ex h3{font-size:18px;margin:16px 0 6px}
+.steps{margin:0;padding-left:22px}.steps li{margin:4px 0}.steps li.off{opacity:.25}
+.why{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.why li{padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.why li.me{border:2px solid var(--pen)}.why li.ok{border:2px solid var(--ok)}
+.why b{display:block}
+.tip{background:var(--ink);color:var(--bg);padding:14px 16px;border-radius:6px;margin-top:14px}
+.tip b{color:var(--hi)}
+.src{font-size:14px;color:var(--soft);margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.btn{font:inherit;font-weight:500;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:6px;padding:10px 16px;min-height:44px;cursor:pointer}
+.btn.main{background:var(--ink);color:var(--bg)}
+.side{display:grid;gap:16px;align-content:start}
+.box{border:2px solid var(--ink);border-radius:6px;padding:16px;background:var(--panel)}
+.box h2{font-size:18px;margin:0 0 10px}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin-bottom:10px;font-size:14px}
+.sk .bar{grid-column:1/-1;height:10px;background:var(--grid);border-radius:5px;overflow:hidden}
+.sk .bar i{display:block;height:100%;background:var(--ink);border-radius:5px;transition:width .5s}
+.sk .bar i.lo{background:var(--pen)}
+.sk span{white-space:nowrap;color:var(--soft)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink)}
+.dot.c{background:var(--ok);border-color:var(--ok)}.dot.h{background:var(--hi)}.dot.w{background:var(--pen);border-color:var(--pen)}.dot.now{outline:2px solid var(--pen);outline-offset:2px}
+.rev{list-style:none;padding:0;margin:0;font-size:14px}.rev li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.rev li span{white-space:nowrap;color:var(--pen)}
+.small{font-size:13px;color:var(--soft)}
+.pay{border:2px dashed var(--pen);border-radius:6px;padding:16px;margin-top:16px}
+.pay ul{margin:6px 0;padding-left:20px}
+.big{font-size:clamp(40px,8vw,64px);font-weight:700;line-height:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pop{animation:pop .45s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Antrenor de logică</h1>
+  <div class="stats">
+    <div class="stat"><b id="sScore">0</b><span>puncte</span></div>
+    <div class="stat"><b id="sStreak">0</b><span>serie corectă</span></div>
+    <div class="stat"><b id="sPos">1/7</b><span>întrebare</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card" id="card" aria-live="polite"></section>
+  <aside class="side">
+    <div class="box">
+      <h2>Harta abilităților</h2>
+      <div id="skills"></div>
+      <div class="dots" id="dots" aria-label="Progres pe întrebări"></div>
+      <p class="small">Verde: corect din prima · galben: corect după indiciu · roșu: greșit</p>
+    </div>
+    <div class="box">
+      <h2>De repetat</h2>
+      <ul class="rev" id="rev"></ul>
+      <p class="small">Întrebările greșite revin după 1, 3, 7 și 14 zile (repetiție spațiată).</p>
+    </div>
+  </aside>
+</main>
+<script>
+{
+const Q=[
+{id:'serie',cat:'Serii numerice',q:'Ce număr urmează? <mark>2, 6, 12, 20, 30, ?</mark>',ans:1,steps:3,
+ o:[['40','Ai presupus că se adună mereu 10, ca la ultimul pas (20→30). Dar diferențele cresc: 4, 6, 8, 10. Nu sunt constante.'],['42','Corect: diferențele cresc cu 2 de fiecare dată (4, 6, 8, 10, 12), deci 30 + 12 = 42.'],['36','Ai adunat 6, prima diferență pe care ai observat-o (2→6 e +4, 6→12 e +6). Tiparul se aplică la toate diferențele, nu doar la una.'],['60','Ai dublat ultimul număr. Dar 6 nu e dublul lui 2 și 20 nu e dublul lui 12. O regulă trebuie să meargă pentru tot șirul.']],
+ hint:'Scrie diferențele dintre numerele vecine. Ce observi la ele?',
+ ex:['Calculează diferențele: 6−2=4, 12−6=6, 20−12=8, 30−20=10.','Diferențele formează și ele un șir: 4, 6, 8, 10. Cresc cu 2.','Următoarea diferență e 12, deci 30 + 12 = 42.'],
+ alt:'Gândește-te la n×(n+1): 1×2=2, 2×3=6, 3×4=12, 4×5=20, 5×6=30. Următorul e 6×7=42. Două drumuri diferite, același rezultat: semn bun că regula e cea corectă.',
+ tip:'La serii, verifică în ordinea asta: diferențele, diferențele diferențelor, rapoartele, apoi formule de tip n×(n+1) sau n².',src:'Metoda diferențelor finite, folosită în testele de raționament numeric.'},
+{id:'proc',cat:'Procente',q:'Un preț <mark>crește cu 20%</mark>, apoi <mark>scade cu 20%</mark>. Cum e prețul final față de cel inițial?',ans:2,steps:3,
+ o:[['La fel ca la început','Greșeala clasică: +20% și −20% par să se anuleze. Dar al doilea procent se aplică la o sumă mai mare (120), deci scade mai mult decât a crescut.'],['Cu 20% mai mic','Ai luat în calcul doar scăderea. Creșterea de dinainte a contat: pornim de la 120, nu de la 100.'],['Cu 4% mai mic','Corect: 100 → 120 → 120 × 0,8 = 96. Final: −4%.'],['Cu 4% mai mare','Ai găsit diferența de 4, dar pe dos. 96 e sub 100, deci prețul a scăzut.']],
+ hint:'Pornește de la un preț concret, de exemplu 100 lei, și fă calculele pe rând.',
+ ex:['Pornim de la 100 lei.','+20% din 100 = +20, deci 120 lei.','−20% din 120 = −24, deci 96 lei. Față de 100, asta înseamnă −4%.'],
+ alt:'Procentele se înmulțesc, nu se adună: 1,2 × 0,8 = 0,96. Orice creștere urmată de o scădere cu același procent te lasă mai jos decât ai pornit.',
+ tip:'Când vezi procente succesive, transformă-le în factori (+20% = ×1,2; −20% = ×0,8) și înmulțește-i.',src:'Regula procentelor compuse, aceeași care se folosește la dobânzi și reduceri.'},
+{id:'silog',cat:'Logică verbală',q:'<mark>Toți florarii sunt artiști.</mark> <mark>Unii artiști sunt muzicieni.</mark> Ce putem concluziona sigur?',ans:3,steps:2,
+ o:[['Unii florari sunt muzicieni','Pare logic, dar muzicienii pot fi artiști care nu sunt florari. Premisele nu ne spun că cele două grupuri se întâlnesc.'],['Niciun florar nu e muzician','Nici asta nu reiese din premise. E posibil să existe florari muzicieni, doar că nu e garantat.'],['Toți muzicienii sunt artiști','Premisa spune „unii artiști sunt muzicieni”, nu că toți muzicienii sunt artiști. E o inversare.'],['Nimic sigur despre florari și muzicieni','Corect: putem desena două situații care respectă ambele premise, una în care se suprapun și una în care nu. Deci nu putem concluziona nimic.']],
+ hint:'Încearcă să desenezi cercurile în două feluri diferite, astfel încât ambele să respecte premisele.',
+ ex:['„Toți florarii sunt artiști”: cercul florarilor stă în întregime în cercul artiștilor.','„Unii artiști sunt muzicieni”: cercul muzicienilor atinge artiștii, dar poate fi pus în afara florarilor (desenul A) sau peste ei (desenul B). Ambele desene sunt valide, deci nu putem concluziona nimic.'],
+ alt:'Exemplu concret: toți câinii sunt animale; unele animale zboară. Rezultă că unii câini zboară? Evident nu. Aceeași structură, aceeași greșeală.',
+ tip:'O concluzie e sigură doar dacă nu poți desena niciun contraexemplu. Caută întâi contraexemplul.',src:'Logica silogismelor; diagramele Venn sunt metoda standard de verificare.'},
+{id:'ceas',cat:'Spațial',q:'Ce unghi fac acele ceasului la ora <mark>3:30</mark>?',ans:1,steps:3,
+ o:[['90°','Ai presupus că orarul stă fix pe 3. Dar în 30 de minute el se mută la jumătatea drumului dintre 3 și 4.'],['75°','Corect: minutarul e la 180°, orarul la 105°. Diferența e 75°.'],['60°','Ai socotit două diviziuni a câte 30°. Dar orarul e la jumătatea drumului, nu pe o cifră.'],['105°','105° e poziția orarului față de ora 12, nu unghiul dintre ace.']],
+ hint:'Orarul nu stă pe loc: unde e el după jumătate de oră?',
+ ex:['Minutarul: 30 de minute × 6° = 180° față de 12.','Orarul: 3,5 ore × 30° = 105° față de 12 (se mișcă 0,5° pe minut).','Unghiul dintre ace: 180° − 105° = 75°.'],
+ alt:'Între două cifre vecine sunt 30°. Orarul e la jumătatea drumului dintre 3 și 4, deci de la el până la 6 sunt 2,5 diviziuni × 30° = 75°.',
+ tip:'Formula rapidă: |30×H − 5,5×M|. Pentru 3:30: |90 − 165| = 75°.',src:'Geometria cadranului: 360° împărțite la 12 ore și la 60 de minute.'},
+{id:'tipar',cat:'Spațial',q:'Săgeata se rotește după o regulă. Cum arată următoarea?',ans:3,steps:2,
+ o:[['↑ în sus','Ai crezut că ciclul se reia după 3. Dar rotirea continuă cu 90°, iar după jos urmează stânga.'],['→ spre dreapta','Ai repetat al doilea pas. Fiecare pas adaugă încă 90°.'],['↓ în jos','Asta e poziția de acum, iar întrebarea cere pasul următor.'],['← spre stânga','Corect: săgeata se rotește cu 90° în sensul acelor de ceas: sus, dreapta, jos, stânga.']],
+ hint:'Compară fiecare săgeată cu cea de dinainte. Cu cât s-a rotit?',
+ ex:['Fiecare pas e o rotire de 90° în sensul acelor de ceasornic.','Sus, dreapta, jos, deci următoarea e spre stânga.'],
+ alt:'Imaginează-ți acul unui ceas care sare din sfert în sfert de oră: 12, 3, 6, apoi 9, adică stânga.',
+ tip:'La tipare cu figuri, urmărește pe rând un singur atribut: rotația, apoi culoarea, apoi numărul de elemente.',src:'Tipul de item folosit în matricile progresive de tip Raven.'},
+{id:'moneda',cat:'Probabilitate',q:'O monedă corectă a căzut <mark>cap de 5 ori la rând</mark>. Care e șansa ca la a 6-a aruncare să cadă tot cap?',ans:0,steps:2,
+ o:[['50%','Corect: moneda nu are memorie. Fiecare aruncare e independentă, deci șansa e mereu ½.'],['Sub 50%: acum „trebuie” să vină pajura','Asta e eroarea jucătorului de noroc. Pajura nu e „datoare” să apară; aruncările trecute nu schimbă viitorul.'],['1/64','1/64 e șansa ca toate cele 6 aruncări să fie cap, calculată înainte de prima. Cinci s-au întâmplat deja.'],['Peste 50%: moneda e „pe val”','La o monedă corectă nu există serii norocoase. Cinci rezultate la rând apar natural în aproximativ 3% din cazuri.']],
+ hint:'Moneda „știe” ce a căzut înainte?',
+ ex:['Fiecare aruncare e un eveniment independent, cu ½ cap și ½ pajură.','Trecutul nu schimbă moneda, deci a 6-a aruncare are tot ½, adică 50%.'],
+ alt:'Dacă un prieten intră acum în cameră și vede doar aruncarea a 6-a, ce șanse i-ai da? 50%. Pentru monedă e exact aceeași situație.',
+ tip:'Întreabă-te mereu: „evenimentele sunt independente?”. Dacă da, istoricul nu contează.',src:'Independența evenimentelor; „gambler’s fallacy” e o eroare cognitivă bine documentată.'},
+{id:'masini',cat:'Raționament',q:'<mark>5 mașini</mark> fac <mark>5 piese</mark> în <mark>5 minute</mark>. În cât timp fac <mark>100 de mașini 100 de piese</mark>?',ans:2,steps:2,
+ o:[['100 de minute','Ai mărit timpul odată cu numărul de piese. Dar au crescut și mașinile, în același ritm.'],['20 de minute','Ai făcut o împărțire fără sens între numere. Calculează întâi ritmul unei singure mașini.'],['5 minute','Corect: fiecare mașină face 1 piesă în 5 minute. 100 de mașini lucrează în paralel, deci 100 de piese în 5 minute.'],['1 minut','Ai crezut că mai multe mașini fac o piesă mai repede. Fiecare mașină are însă același ritm.']],
+ hint:'Cât îi ia unei singure mașini să facă o singură piesă?',
+ ex:['5 mașini, 5 piese, 5 minute: fiecare mașină face 1 piesă în 5 minute.','100 de mașini lucrează simultan, fiecare cu 1 piesă, deci 100 de piese în aceleași 5 minute.'],
+ alt:'Gândește-te la 100 de oameni care fierb fiecare câte un ou. Durează tot 5 minute, nu de 100 de ori mai mult.',
+ tip:'La probleme de lucru, calculează întâi ritmul unei unități (o mașină, un om), apoi înmulțește.',src:'Problemele de tipul „rata de lucru”, frecvente în testele de raționament.'}];
+
+const $=id=>document.getElementById(id);
+const L='ABCD';
+const KEY='antrenor-logica-v1';
+let S={i:0,score:0,streak:0,res:{},rev:{}};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.res)S=Object.assign(S,d)}catch(e){}
+let T={tries:[],phase:'ask',step:0,alt:false};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const fmt=d=>d.toLocaleDateString('ro-RO',{day:'numeric',month:'short'});
+
+const arrow=(x,y,deg,c)=>`<g transform="translate(${x},${y}) rotate(${deg})"><path d="M0,-34 L20,-8 L7,-8 L7,30 L-7,30 L-7,-8 L-20,-8 Z" fill="${c}"/></g>`;
+const VIS={
+serie(s){const n=[2,6,12,20,30];let o='';n.forEach((v,i)=>{o+=`<circle cx="${60+i*96}" cy="150" r="30" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><text x="${60+i*96}" y="159" text-anchor="middle" font-size="26" font-weight="700">${v}</text>`});
+ const last=s>=3;o+=`<circle cx="540" cy="150" r="30" fill="${last?'var(--hi)':'var(--bg)'}" stroke="var(--pen)" stroke-width="3" stroke-dasharray="${last?0:6}"/><text x="540" y="159" text-anchor="middle" font-size="26" font-weight="700">${last?42:'?'}</text>`;
+ if(s>=1)[4,6,8,10,12].forEach((d,i)=>{if(i<4||last){const x=60+i*96;o+=`<path d="M${x+14},118 Q${x+48},50 ${x+82},118" fill="none" stroke="var(--pen)" stroke-width="3"/><text class="hand" x="${x+48}" y="70" text-anchor="middle">+${d}</text>`}});
+ if(s>=2)for(let i=0;i<(last?4:3);i++)o+=`<text x="${108+i*96+48}" y="215" text-anchor="middle" font-size="18" fill="var(--soft)">+2</text>`;return o},
+proc(s){const v=[100,s>=1?120:null,s>=2?96:null],lb=['Start','+20%','−20%'];let o=`<line x1="40" y1="200" x2="560" y2="200" stroke="var(--ink)" stroke-width="2"/>`;
+ v.forEach((x,i)=>{const cx=110+i*180;if(x==null){o+=`<rect x="${cx-45}" y="70" width="90" height="130" fill="none" stroke="var(--line)" stroke-dasharray="6"/><text x="${cx}" y="140" text-anchor="middle" font-size="28" fill="var(--soft)">?</text>`}else{const h=x*1.35;o+=`<rect x="${cx-45}" y="${200-h}" width="90" height="${h}" fill="${i==2?'var(--pen)':'var(--ink)'}" rx="3"/><text x="${cx}" y="${192-h}" text-anchor="middle" font-size="22" font-weight="700">${x}</text>`}
+ o+=`<text x="${cx}" y="224" text-anchor="middle" font-size="16" fill="var(--soft)">${lb[i]}</text>`});
+ if(s>=3)o+=`<line x1="50" y1="${200-135}" x2="560" y2="${200-135}" stroke="var(--pen)" stroke-dasharray="8 6" stroke-width="2"/><text class="hand" x="470" y="52">−4 față de start</text>`;return o},
+silog(s){const pane=(x,mus,lab)=>`<g transform="translate(${x},0)"><circle cx="140" cy="115" r="95" fill="color-mix(in srgb,var(--ink) 8%,transparent)" stroke="var(--ink)" stroke-width="3"/><text x="140" y="38" text-anchor="middle" font-size="16">Artiști</text><circle cx="105" cy="125" r="42" fill="var(--hi)" stroke="var(--ink)" stroke-width="2"/><text x="105" y="131" text-anchor="middle" font-size="15">Florari</text>${mus?`<circle cx="${mus}" cy="140" r="40" fill="color-mix(in srgb,var(--pen) 25%,transparent)" stroke="var(--pen)" stroke-width="3"/><text x="${mus}" y="146" text-anchor="middle" font-size="14" fill="var(--pen)">Muzicieni</text>`:''}${lab?`<text class="hand" x="140" y="228" text-anchor="middle">${lab}</text>`:''}</g>`;
+ return s<1?pane(160,0,''):pane(10,215,'Desenul A: nu se ating')+(s>=2?pane(300,135,'Desenul B: se suprapun'):'')},
+ceas(s){const cx=300,cy=115,R=95;let o=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/>`;
+ for(let h=1;h<=12;h++){const a=h*30*Math.PI/180;o+=`<text x="${cx+Math.sin(a)*76}" y="${cy-Math.cos(a)*76+7}" text-anchor="middle" font-size="18" font-weight="500">${h}</text>`}
+ const hand=(deg,len,w,c)=>{const a=deg*Math.PI/180;return `<line x1="${cx}" y1="${cy}" x2="${cx+Math.sin(a)*len}" y2="${cy-Math.cos(a)*len}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`};
+ if(s>=3){const r=40,a1=105*Math.PI/180,a2=Math.PI;o+=`<path d="M${cx},${cy} L${cx+Math.sin(a1)*r},${cy-Math.cos(a1)*r} A${r},${r} 0 0 1 ${cx+Math.sin(a2)*r},${cy-Math.cos(a2)*r} Z" fill="var(--hi)"/>`}
+ o+=hand(180,82,5,s>=1?'var(--pen)':'var(--ink)')+hand(105,55,9,'var(--ink)')+`<circle cx="${cx}" cy="${cy}" r="6" fill="var(--ink)"/>`;
+ if(s>=1)o+=`<text class="hand" x="80" y="200">minutar: 180°</text>`;if(s>=2)o+=`<text class="hand" x="420" y="120">orar: 105°</text>`;if(s>=3)o+=`<text class="hand" x="420" y="190">unghi: 75°</text>`;return o},
+tipar(s){let o='';[0,90,180].forEach((d,i)=>{const x=80+i*150;o+=`<rect x="${x-50}" y="65" width="100" height="100" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`+arrow(x,115,d,'var(--ink)');if(s>=1)o+=`<text class="hand" x="${x+75}" y="50" text-anchor="middle">+90°</text>`});
+ o+=`<rect x="480" y="65" width="100" height="100" rx="6" fill="${s>=2?'var(--hi)':'var(--bg)'}" stroke="var(--pen)" stroke-width="3" stroke-dasharray="${s>=2?0:6}"/>`+(s>=2?arrow(530,115,270,'var(--pen)'):`<text x="530" y="128" text-anchor="middle" font-size="40" fill="var(--pen)">?</text>`);return o},
+moneda(s){let o='';for(let i=0;i<6;i++){const x=55+i*98,q=i==5;o+=`<circle cx="${x}" cy="110" r="38" fill="${q?(s>=2?'var(--hi)':'var(--bg)'):'var(--ink)'}" stroke="${q?'var(--pen)':'var(--ink)'}" stroke-width="3" stroke-dasharray="${q&&s<2?6:0}"/><text x="${x}" y="120" text-anchor="middle" font-size="${q&&s>=2?20:26}" font-weight="700" fill="${q?'var(--pen)':'var(--bg)'}">${q?(s>=2?'50%':'?'):'C'}</text>`;
+ if(s>=1)o+=`<text x="${x}" y="180" text-anchor="middle" font-size="18" fill="var(--soft)">½</text>`}if(s>=1)o+=`<text class="hand" x="300" y="45" text-anchor="middle">fiecare aruncare: ½, fără memorie</text>`;return o},
+masini(s){let o='';if(s<2){for(let i=0;i<5;i++){const x=70+i*110;o+=`<rect x="${x-34}" y="70" width="68" height="60" rx="6" fill="var(--ink)"/><text x="${x}" y="108" text-anchor="middle" font-size="16" fill="var(--bg)">M${i+1}</text>`+(s>=1?`<path d="M${x},134 v18" stroke="var(--pen)" stroke-width="3"/><circle cx="${x}" cy="168" r="14" fill="var(--hi)" stroke="var(--ink)" stroke-width="2"/>`:'')}
+ o+=`<text class="hand" x="300" y="${s>=1?220:200}" text-anchor="middle">${s>=1?'1 mașină = 1 piesă / 5 min':'5 mașini · 5 piese · 5 min'}</text>`}
+ else{for(let i=0;i<100;i++){const x=40+(i%20)*26,y=30+Math.floor(i/20)*30;o+=`<rect x="${x}" y="${y}" width="18" height="18" rx="3" fill="var(--ink)"/><circle cx="${x+9}" cy="${y+9}" r="5" fill="var(--hi)"/>`}o+=`<text class="hand" x="300" y="215" text-anchor="middle">100 de mașini în paralel = 100 de piese în 5 min</text>`}return o}};
+const svg=(q,s)=>`<svg viewBox="0 0 600 230" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Desen pentru întrebare">${VIS[q.id](s)}</svg>`;
+
+function skills(){const cats=[...new Set(Q.map(q=>q.cat))];
+ $('skills').innerHTML=cats.map(c=>{const qs=Q.filter(q=>q.cat==c),done=qs.filter(q=>S.res[q.id]);const pts=done.reduce((a,q)=>a+(S.res[q.id].tries==1?1:S.res[q.id].ok?.5:0),0);const p=done.length?Math.round(pts/done.length*100):0;
+ return `<div class="sk"><b>${c}</b><span>${done.length?p+'%':'—'}</span><div class="bar"><i class="${done.length&&p<60?'lo':''}" style="width:${p}%"></i></div></div>`}).join('');
+ $('dots').innerHTML=Q.map((q,i)=>{const r=S.res[q.id];return `<span class="dot ${r?(r.tries==1?'c':r.ok?'h':'w'):''} ${i==S.i?'now':''}" title="${q.cat}"></span>`}).join('');
+ const rv=Object.entries(S.rev);$('rev').innerHTML=rv.length?rv.map(([id,r])=>`<li>${Q.find(q=>q.id==id).cat}<span>${fmt(new Date(r.due))}</span></li>`).join(''):'<li>Nimic de repetat încă.</li>';
+ $('sScore').textContent=S.score;$('sStreak').textContent=S.streak;$('sPos').textContent=Math.min(S.i+1,Q.length)+'/'+Q.length}
+
+function card(){const q=Q[S.i];if(!q)return report();
+ const done=T.phase=='done',st=done?T.step:0;
+ const opts=q.o.map((o,k)=>{let c='';if(T.tries.includes(k)&&k!=q.ans)c='bad';if(done&&k==q.ans)c='good';return `<button class="opt ${c}" data-k="${k}" ${done||T.tries.includes(k)?'disabled':''}><span class="k">${L[k]}</span><span>${o[0]}</span></button>`}).join('');
+ let h=`<div class="meta"><span class="tag">${q.cat}</span><span>Întrebarea ${S.i+1} din ${Q.length}</span></div><p class="q">${q.q}</p><div class="fig">${svg(q,st)}</div><div class="opts">${opts}</div>`;
+ if(T.phase=='hint'){const w=T.tries[0];h+=`<div class="pop"><p class="note">Nu chiar. ${q.o[w][1]}</p><div class="hint"><b>Indiciu:</b> ${q.hint}</div><p class="small">Mai ai o încercare. Răspunsul corect după indiciu primește 1 punct.</p></div>`}
+ if(done){const ok=T.tries[T.tries.length-1]==q.ans;const me=T.tries.filter(k=>k!=q.ans);
+  h+=`<div class="ex pop"><p class="note">${ok?(T.tries.length==1?'Excelent, corect din prima!':'Corect după indiciu, bravo!'):'De data asta nu. Uite de ce:'}</p>
+  <h3>Soluția pas cu pas</h3><ol class="steps">${q.ex.map((e,i)=>`<li class="${i<T.step?'':'off'}">${e}</li>`).join('')}</ol>
+  <div class="row"><button class="btn" id="bStep" ${T.step>=q.steps?'disabled':''}>${T.step>=q.steps?'Toți pașii afișați':'Pasul următor →'}</button><button class="btn" id="bAlt">${T.alt?'Ascunde':'Explică-mi altfel'}</button></div>
+  ${T.alt?`<div class="hint pop"><b>Altfel spus:</b> ${q.alt}</div>`:''}
+  <h3>De ce e corectă sau greșită fiecare variantă</h3><ul class="why">${q.o.map((o,k)=>`<li class="${k==q.ans?'ok':me.includes(k)?'me':''}"><b>${L[k]}. ${o[0]} ${k==q.ans?'✓ corect':me.includes(k)?'· alegerea ta':''}</b>${o[1]}</li>`).join('')}</ul>
+  <div class="tip"><b>Sfat:</b> ${q.tip}</div><p class="src">De unde știm: ${q.src}</p>
+  <div class="row"><button class="btn main" id="bNext">${S.i+1<Q.length?'Următoarea întrebare':'Vezi raportul'}</button></div></div>`}
+ $('card').innerHTML=h;skills();
+ $('card').querySelectorAll('.opt:not(:disabled)').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+ if(done){$('bStep').onclick=()=>{T.step=Math.min(q.steps,T.step+1);card()};$('bAlt').onclick=()=>{T.alt=!T.alt;card()};$('bNext').onclick=next}}
+
+function pick(k){const q=Q[S.i];T.tries.push(k);
+ if(k==q.ans||T.tries.length>=2){const ok=k==q.ans;S.res[q.id]={ok,tries:T.tries.length};
+  if(ok){S.score+=T.tries.length==1?2:1;S.streak=T.tries.length==1?S.streak+1:0}else S.streak=0;
+  if(!ok||T.tries.length>1){const d=today();d.setDate(d.getDate()+1);S.rev[q.id]={due:d.getTime(),lvl:0}}else delete S.rev[q.id];
+  T.phase='done';T.step=1;save()}else T.phase='hint';card()}
+function next(){S.i++;T={tries:[],phase:'ask',step:0,alt:false};save();card();window.scrollTo({top:0,behavior:'smooth'})}
+
+function report(){skills();const tot=Q.length*2,pct=Math.round(S.score/tot*100);
+ const cats=[...new Set(Q.map(q=>q.cat))].map(c=>{const qs=Q.filter(q=>q.cat==c);return [c,qs.filter(q=>S.res[q.id]&&S.res[q.id].tries==1).length/qs.length]}).sort((a,b)=>a[1]-b[1]);
+ $('card').innerHTML=`<div class="pop"><div class="meta"><span class="tag">Raport</span></div><p class="q">Ai obținut</p><div class="big">${S.score}<span style="font-size:.4em;color:var(--soft)"> / ${tot} puncte · ${pct}%</span></div>
+ <h3>Unde ai cel mai mult de câștigat</h3><ul class="why">${cats.slice(0,2).map(([c,v])=>`<li class="${v<1?'me':'ok'}"><b>${c}</b>${v<1?'Aici ai greșit sau ai avut nevoie de indiciu. Întrebările acestea revin în lista de repetat.':'Stăpânești bine categoria asta.'}</li>`).join('')}</ul>
+ <div class="pay"><b>Aici ar apărea oferta premium (demonstrativ):</b><ul><li>raportul complet pe toate categoriile;</li><li>plan de antrenament zilnic personalizat;</li><li>sute de întrebări, toate cu explicații vizuale;</li><li>„Explică-mi altfel” generat de AI la orice întrebare.</li></ul><span class="small">Exemplu de preț transparent: 7,99 €/lună sau 39 €/an, anulezi oricând. Nicio plată nu e activă în prototip.</span></div>
+ <div class="row"><button class="btn main" id="bAgain">Ia testul de la capăt</button><button class="btn" id="bWrong">Repetă doar greșelile</button></div></div>`;
+ $('bAgain').onclick=()=>{S={i:0,score:0,streak:0,res:{},rev:S.rev};T={tries:[],phase:'ask',step:0,alt:false};save();card()};
+ $('bWrong').onclick=()=>{const ids=Object.keys(S.rev);if(!ids.length)return;const keep=Q.filter(q=>ids.includes(q.id));Q.splice(0,Q.length,...keep);S={i:0,score:0,streak:0,res:{},rev:S.rev};T={tries:[],phase:'ask',step:0,alt:false};card()};
+ $('bWrong').disabled=!Object.keys(S.rev).length}
+card();
+}
+</script>
+</body>
+</html>
