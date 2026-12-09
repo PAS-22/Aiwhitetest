@@ -4,34 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Test IQ și metacogniție</title>
-<meta name="claude:search" content="Un test de raționament adaptiv în limba română, cu 20 de itemi din cinci domenii: matrice vizuale, serii numerice, rotație mentală, logică și memorie de lucru. După fiecare răspuns indici cât de sigur ești, iar la final primești o estimare IQ cu interval de încredere, un profil pe domenii și un scor de metacogniție cu grafic de calibrare. Seamănă cu un test de tip matrici progresive, combinat cu un test de autoevaluare.">
+<meta name="claude:search" content="O aplicație în limba română care măsoară raționamentul și metacogniția și te învață să le dezvolți. Are un test adaptiv de 20 de întrebări cu IQ estimat și scor de calibrare, antrenament cu feedback imediat și explicații pas cu pas, nouă lecții scurte și o pagină de progres. Seamănă cu un test de matrici progresive combinat cu o aplicație de învățare de tip antrenament zilnic.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: clinic, precis, calm: un instrument de măsură, nu o reclamă
-   IDEA: caietul de test psihometric: foaie albă, figuri tușate, o singură culoare de marcaj
+/* VOICE: clinic, precis, calm, ca un profesor bun: măsoară, apoi explică
+   IDEA: caietul de test psihometric care devine caiet de exerciții: foaie albă, figuri tușate, marcaj cobalt
    PICTURE: o matrice 3x3 generată live, cu celula lipsă care pulsează
-   COLOUR and TYPE: alb + cerneală + albastru cobalt; Archivo 800 pentru titluri, Inter pentru text
-   LAYOUT: o coloană calmă, ecran cu ecran; rezultatul mare primul, apoi profilul și calibrarea */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f17);--ink:light-dark(#12131a,#eceef6);--mut:light-dark(#5a5f70,#a2a7b8);--line:light-dark(#e2e4eb,#272b3a);--acc:light-dark(#2f3dff,#8590ff);--soft:light-dark(#eef0ff,#181b30);--mid:light-dark(#a3aac0,#6b7290);--ok:light-dark(#0f8a5f,#46c995);--bad:light-dark(#c8371d,#ff7a5c)}
+   COLOUR and TYPE: alb + cerneală + albastru cobalt; verde/roșu doar pentru corect/greșit; Archivo 800 + Inter
+   LAYOUT: o coloană calmă; bară de navigare jos pe telefon, sus pe ecrane late */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f17);--ink:light-dark(#12131a,#eceef6);--mut:light-dark(#5a5f70,#a2a7b8);--line:light-dark(#e2e4eb,#272b3a);--acc:light-dark(#2f3dff,#8590ff);--soft:light-dark(#eef0ff,#181b30);--mid:light-dark(#a3aac0,#6b7290);--ok:light-dark(#0f8a5f,#46c995);--bad:light-dark(#c8371d,#ff7a5c);--okb:light-dark(#e7f6ef,#10261d);--badb:light-dark(#fcebe7,#2c1712)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .5em}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
 h1{font-size:clamp(32px,6vw,52px);font-weight:800}h2{font-size:clamp(24px,4vw,32px);font-weight:800}h3{font-size:19px;font-weight:600}
-p{margin:0 0 1em;max-width:68ch}.mut{color:var(--mut)}.sm{font-size:14px}
-main{max-width:820px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 64px}
-.scr{display:none}.scr.on{display:block;animation:in .35s ease}
+p,li{max-width:68ch}p{margin:0 0 1em}ul,ol{padding-left:1.2em;margin:0 0 1em}li{margin-bottom:.35em}.mut{color:var(--mut)}.sm{font-size:14px}
+main{max-width:820px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,16px) 110px}
+.scr{display:none}.scr.on{display:block;animation:in .3s ease}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 @media(prefers-reduced-motion:reduce){.scr.on,.pulse{animation:none!important}}
-button{font:inherit;color:inherit;cursor:pointer;border-radius:12px;min-height:44px}
-button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.btn{background:var(--acc);color:#fff;border:0;padding:12px 26px;font-weight:600;font-size:17px}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn:disabled{opacity:.4;cursor:default}
+button,a.btn{font:inherit;color:inherit;cursor:pointer;border-radius:12px;min-height:44px}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;border:0;padding:12px 24px;font-weight:600;font-size:17px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.btn.sm{font-size:15px;padding:8px 16px}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:28px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 10px;color:var(--mut);text-decoration:none;font-size:12.5px;font-weight:500;min-height:56px;justify-content:center}
+nav a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav a[aria-current=page]{color:var(--acc)}
+body.t nav{display:none}
+@media(min-width:760px){nav{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);grid-template-columns:repeat(4,max-content);justify-content:center;gap:8px}nav a{flex-direction:row;gap:8px;font-size:15px;padding:10px 16px}main{padding-bottom:64px}}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:24px}
 .hero svg{width:100%;height:auto;display:block}
+.acts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:8px 0 28px}
+.act{display:block;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--ink)}
+.act:hover{border-color:var(--acc)}.act.main{background:var(--acc);border-color:var(--acc);color:#fff}.act.main .mut{color:#dfe2ff}
+.act b{display:block;font:800 22px Archivo;margin-bottom:4px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:24px 0}
 .facts div{background:var(--bg);padding:14px 16px}.facts b{display:block;font-family:Archivo;font-size:22px}
 .note{border-left:3px solid var(--acc);background:var(--soft);padding:12px 16px;border-radius:0 10px 10px 0;font-size:14px;margin:18px 0}
@@ -42,74 +51,106 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .q{fill:var(--acc);font:800 44px Archivo,sans-serif}
 .pulse{animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.25}}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mut);margin-bottom:8px}
+.top button{border:1px solid var(--line);background:var(--bg);min-height:36px;padding:4px 12px;font-size:14px}
 .tb{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:22px}.tb i{display:block;height:100%;background:var(--acc);width:100%;transition:width .2s linear}
-.stim{display:flex;justify-content:center;margin:8px 0 18px}.stim svg{width:min(100%,360px);height:auto}
+.stim{display:flex;justify-content:center;margin:8px 0 18px}.stim>svg{width:min(100%,360px);height:auto}
+.seq{font:600 clamp(22px,5vw,32px) Archivo;text-align:center;word-spacing:.3em}
 .prompt{font-size:18px;font-weight:500;margin-bottom:16px}
 .opts{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
 .opts.txt{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .opts.sp{grid-template-columns:repeat(4,minmax(0,1fr))}.opts.sp .opt{padding:12px}
 .opts.num{grid-template-columns:repeat(3,minmax(0,1fr))}
-.opt{background:var(--bg);border:1.5px solid var(--line);padding:6px;text-align:left;font-size:16px}
+.opt{position:relative;background:var(--bg);border:1.5px solid var(--line);padding:6px;text-align:left;font-size:16px}
 .opts.txt .opt{padding:12px 16px}.opts.num .opt{text-align:center;font:600 20px Archivo}
 .opt svg{width:100%;height:auto;display:block}
 .opt[aria-pressed=true]{border-color:var(--acc);background:var(--soft);box-shadow:0 0 0 2px var(--acc) inset}
+.opt.right{border-color:var(--ok);background:var(--okb);box-shadow:0 0 0 2px var(--ok) inset}
+.opt.wrong{border-color:var(--bad);background:var(--badb);box-shadow:0 0 0 2px var(--bad) inset}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt small{display:block;text-align:center;font:500 11.5px Inter;color:var(--mut);margin-top:2px}
 .conf{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line)}
 .conf .row button{flex:1 1 90px;border:1.5px solid var(--line);background:var(--bg);padding:8px 6px;font-size:14px;line-height:1.2}
 .conf .row button b{display:block;font-size:18px;font-family:Archivo}
 .conf .row button:hover{border-color:var(--acc)}
+.fb{margin-top:20px;border-radius:14px;padding:16px 18px;border:1.5px solid var(--line)}
+.fb.good{border-color:var(--ok);background:var(--okb)}.fb.no{border-color:var(--bad);background:var(--badb)}
+.fb h3{margin-bottom:.4em}
+.ex{font-size:15px}.ex ul{margin:.4em 0 .8em}.method{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
 .big{font:800 clamp(64px,14vw,120px)/1 Archivo,sans-serif;color:var(--acc);margin:6px 0}
 .digit{font:800 clamp(90px,22vw,160px)/1 Archivo;text-align:center;min-height:1.1em;color:var(--acc)}
 .entry{font:600 34px Archivo;letter-spacing:.25em;text-align:center;min-height:48px;border-bottom:2px solid var(--line);margin:8px auto 16px;max-width:360px}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:0 auto}.pad button{border:1.5px solid var(--line);background:var(--bg);font:600 22px Archivo;min-height:54px}
 input[type=range]{width:100%;accent-color:var(--acc);height:44px}
 .sval{font:800 44px Archivo;color:var(--acc)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:18px 0}
-.card{border:1px solid var(--line);border-radius:14px;padding:16px}.card b{font:800 28px Archivo;display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:18px 0}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px}.card b{font:800 26px Archivo;display:block}
 .bars{display:grid;gap:12px;margin:14px 0}
-.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
 .trk{position:relative;height:12px;background:var(--line);border-radius:8px}
 .trk i{position:absolute;top:0;bottom:0;left:0;background:var(--acc);border-radius:8px}.trk s{position:absolute;top:-4px;bottom:-4px;left:50%;width:2px;background:var(--mut)}
-.bar span:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-.fig{position:relative;min-height:300px;margin:10px 0}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.bar span:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig{position:relative;min-height:280px;margin:10px 0}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig text{fill:var(--mut);font:12px Inter}.fig .ax{stroke:var(--line)}.fig .dg{stroke:var(--mid);stroke-dasharray:4 4}.fig .pt{fill:var(--acc)}.fig .pl{stroke:var(--acc);fill:none;stroke-width:2}
-table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:500}td.n{text-align:right;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:500}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
-details{border-top:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}summary::before{content:'+';font:600 20px Archivo;color:var(--acc);width:20px;flex:none}details[open]>summary::before{content:'–'}
+.rv .stim>svg{width:min(100%,240px)}.rv .opts{max-width:520px}
 section{margin:36px 0}
-@media(max-width:600px){.opts.sp{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero svg{max-width:320px;margin:0 auto}.opts{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.opt{padding:3px}.bar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.8em}}
+.plan{counter-reset:p;display:grid;gap:12px;margin:14px 0}
+.step{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.step h3{display:flex;gap:10px;align-items:baseline}.step h3::before{counter-increment:p;content:counter(p);font:800 15px Archivo;color:#fff;background:var(--acc);border-radius:50%;width:26px;height:26px;display:inline-grid;place-items:center;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+.chips button{border:1.5px solid var(--line);background:var(--bg);padding:8px 14px;font-size:15px}
+.chips button[aria-pressed=true]{border-color:var(--acc);background:var(--soft);color:var(--acc);font-weight:600}
+.lesson .body{padding:4px 0 8px 28px}.lesson .lex svg{width:min(100%,260px);display:block;margin:8px 0}
+.done{color:var(--ok);font-size:13px;font-weight:600;margin-left:auto}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:20px;text-align:center;color:var(--mut)}
+@media(max-width:600px){.opts.sp{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero svg{max-width:300px;margin:0 auto}.opts{gap:6px}.opt{padding:3px}.bar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3em}.lesson .body{padding-left:0}}
 </style>
 </head>
 <body>
+<nav aria-label="Secțiuni">
+  <a href="#acasa" data-v="acasa"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Acasă</a>
+  <a href="#antrenament" data-v="antrenament"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7M14 17.5h7"/></svg>Antrenament</a>
+  <a href="#lectii" data-v="lectii"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Lecții</a>
+  <a href="#progres" data-v="progres"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progres</a>
+</nav>
 <main>
 
-<div class="scr on" id="s-intro">
+<!-- ================= ACASĂ ================= -->
+<div class="scr" id="v-acasa">
   <div class="hero">
     <div>
       <h1>Test IQ și metacogniție</h1>
-      <p>Măsoară cât de bine raționezi și, la fel de important, cât de bine îți dai seama când ai dreptate. Testul se adaptează la tine: fiecare răspuns alege dificultatea următoarei întrebări.</p>
-      <div class="row"><button class="btn" id="go">Începe testul</button><span class="mut sm" id="hist"></span></div>
+      <p>Măsoară cât de bine raționezi și cât de bine știi când ai dreptate. Apoi învață, pas cu pas, cum să le dezvolți pe amândouă.</p>
+      <p class="mut sm" id="hist"></p>
     </div>
     <svg id="heroM" viewBox="0 0 306 306" role="img" aria-label="Exemplu de matrice 3 pe 3 cu ultima celulă lipsă"></svg>
   </div>
-  <div class="facts">
-    <div><b>20</b>întrebări adaptive</div>
-    <div><b>5</b>domenii cognitive</div>
-    <div><b>~15 min</b>cu limită de timp pe item</div>
-    <div><b>2 scoruri</b>IQ estimat și indice metacognitiv</div>
+  <div class="acts">
+    <button class="act main" id="go"><b>Testul complet</b><span class="mut">20 de întrebări adaptive · ~15 min · IQ estimat, scor metacognitiv și plan de dezvoltare</span></button>
+    <a class="act" href="#antrenament"><b>Antrenament</b><span class="mut">3–5 minute pe zi · răspuns imediat și explicație la fiecare întrebare</span></a>
+    <a class="act" href="#lectii"><b>Lecții</b><span class="mut">9 lecții scurte: ce e IQ-ul, metacogniția, strategii pentru fiecare tip de problemă</span></a>
   </div>
-  <h3>Ce se măsoară</h3>
-  <p><b>Raționament fluid</b> (matrice vizuale), <b>raționament cantitativ</b> (serii numerice), <b>abilitate vizual-spațială</b> (rotație mentală), <b>raționament verbal și logic</b> și <b>memorie de lucru</b> (cifre în ordine inversă). După fiecare răspuns spui cât de sigur ești; din asta calculăm calibrarea și sensibilitatea metacognitivă.</p>
-  <div class="note"><b>Onest de la început:</b> nu este un diagnostic clinic. Itemii sunt generați original, iar parametrii lor de dificultate sunt deocamdată estimați, nu normați pe un eșantion reprezentativ. Scorul IQ este o estimare cu interval de încredere, nu o cifră exactă. Un test clinic (WAIS, Stanford-Binet) se face doar cu un psiholog.</div>
+  <div class="facts">
+    <div><b>5</b>domenii: matrice, serii, rotație, logică, memorie</div>
+    <div><b>Adaptiv</b>dificultatea urmează nivelul tău</div>
+    <div><b>Explicat</b>fiecare răspuns are rezolvarea pas cu pas</div>
+    <div><b>Gratuit</b>fără cont, datele rămân pe telefonul tău</div>
+  </div>
+  <div class="note"><b>Onest de la început:</b> nu este un diagnostic clinic. Itemii sunt originali, iar dificultatea lor e deocamdată estimată, nu normată pe un eșantion reprezentativ. Scorul IQ e o estimare cu interval de încredere. Un test clinic (WAIS, Stanford-Binet) se face doar cu un psiholog.</div>
 </div>
 
+<!-- ================= TEST ================= -->
 <div class="scr" id="s-pre">
   <h2>Înainte să începem</h2>
-  <p>Ce IQ crezi că ai? Nu există răspuns greșit: comparăm la final estimarea ta cu rezultatul. Așa se măsoară o parte din metacogniție.</p>
+  <p>Ce IQ crezi că ai? Nu există răspuns greșit: la final comparăm estimarea ta cu rezultatul. Așa se măsoară o parte din metacogniție.</p>
   <div class="sval" id="preV">100</div>
   <input type="range" id="pre" min="70" max="160" step="5" value="100" aria-label="IQ estimat de tine">
   <div class="row mut sm" style="justify-content:space-between"><span>70</span><span>100 = media</span><span>160</span></div>
-  <p class="sm mut" style="margin-top:18px">Lucrează singur, fără hârtie sau calculator, într-un loc liniștit. Dacă nu știi un răspuns, alege-l pe cel mai probabil și spune sincer că ai ghicit.</p>
-  <button class="btn" id="go2">Pornesc</button>
+  <div class="note">În timpul testului nu vezi dacă ai răspuns corect, ca să nu-ți influențeze încrederea. <b>Toate rezolvările le primești la final.</b> Lucrează singur, fără hârtie sau calculator.</div>
+  <div class="row"><button class="btn" id="go2">Pornesc</button><a class="btn ghost" href="#acasa">Înapoi</a></div>
 </div>
 
 <div class="scr" id="s-brief">
@@ -121,8 +162,8 @@ section{margin:36px 0}
 </div>
 
 <div class="scr" id="s-item">
-  <div class="top"><span id="iNo"></span><span id="iDom"></span></div>
-  <div class="tb"><i id="tbar"></i></div>
+  <div class="top"><span id="iNo"></span><span class="row" style="gap:10px"><span id="iDom"></span><button id="quit">Ieși</button></span></div>
+  <div class="tb" id="tbw"><i id="tbar"></i></div>
   <div class="prompt" id="iQ"></div>
   <div class="stim" id="iS"></div>
   <div id="iO"></div>
@@ -130,6 +171,7 @@ section{margin:36px 0}
     <p style="margin-bottom:10px"><b>Cât de sigur ești că ai răspuns corect?</b></p>
     <div class="row" id="cBtns"></div>
   </div>
+  <div id="iF"></div>
 </div>
 
 <div class="scr" id="s-post">
@@ -146,34 +188,63 @@ section{margin:36px 0}
   <div class="big" id="rIQ"></div>
   <p id="rCI"></p>
   <div class="cards" id="rCards"></div>
+  <section><h2 id="rArch"></h2><p id="rArchD"></p></section>
   <section>
-    <h2 id="rArch"></h2>
-    <p id="rArchD"></p>
+    <h2>Planul tău de dezvoltare</h2>
+    <p class="mut sm">Construit din răspunsurile tale: întâi ce te ține cel mai mult pe loc, apoi ce merită păstrat.</p>
+    <div class="plan" id="rPlan"></div>
   </section>
   <section>
     <h2>Profil pe domenii</h2>
-    <p class="mut sm">Scor pe scala IQ (media 100). Linia gri marchează media. Cu doar 4 itemi pe domeniu, diferențele mici nu înseamnă mare lucru.</p>
+    <p class="mut sm">Scor pe scala IQ (media 100, linia gri). Cu doar 4 itemi pe domeniu, diferențele mici nu înseamnă mare lucru.</p>
     <div class="bars" id="rDom"></div>
   </section>
   <section>
     <h2>Calibrarea ta</h2>
-    <p class="mut sm">Pe orizontală: cât de sigur ai spus că ești. Pe verticală: cât de des ai avut de fapt dreptate. Pe linia punctată ești perfect calibrat; deasupra ei te subestimezi, dedesubt te supraestimezi.</p>
-    <div class="fig" id="rFig"><svg id="rCal"></svg></div>
+    <p class="mut sm">Pe orizontală: cât de sigur ai spus că ești. Pe verticală: cât de des ai avut dreptate. Pe linia punctată ești perfect calibrat; sub ea te supraestimezi, deasupra te subestimezi.</p>
+    <div class="fig"><svg id="rCal"></svg></div>
     <div id="rMeta"></div>
   </section>
   <section>
-    <h2>Răspunsurile tale</h2>
-    <div class="scroll"><table id="rTab"></table></div>
+    <h2>Revezi și învață</h2>
+    <p class="mut sm">Deschide orice întrebare ca să vezi răspunsul corect și rezolvarea. Începe cu cele greșite pe care le-ai marcat „sigur”: acolo e cea mai mare lecție.</p>
+    <div id="rRev"></div>
   </section>
   <section>
-    <div class="row"><button class="btn" id="share">Copiază rezultatul</button><button class="btn ghost" id="again">Refă testul</button><span class="sm mut" id="shMsg" role="status"></span></div>
+    <div class="row"><button class="btn" id="share">Copiază rezultatul</button><a class="btn ghost" href="#antrenament">Antrenează-te</a><button class="btn ghost" id="again">Refă testul</button></div>
+    <p class="sm mut" id="shMsg" role="status" style="margin-top:10px"></p>
   </section>
   <details>
     <summary>Cum se calculează</summary>
-    <p class="sm">Testul folosește <b>testare adaptivă computerizată</b> pe un model de <b>teoria răspunsului la item (IRT, 3 parametri)</b>: fiecare item are discriminare <i>a</i>, dificultate <i>b</i> și probabilitate de ghicire <i>c</i> (1/numărul de variante). După fiecare răspuns, abilitatea θ se estimează bayesian (EAP, prior normal) și următorul item se alege cu dificultatea cea mai apropiată de θ. IQ = 100 + 15·θ; intervalul de 90% vine din eroarea standard a estimării.</p>
-    <p class="sm"><b>Metacogniția</b> are trei părți: <b>calibrarea</b> (încrederea medie minus acuratețea), <b>sensibilitatea</b> (cât de bine separă încrederea răspunsurile corecte de cele greșite, ca arie sub curba ROC de tip 2; 50% = întâmplare, 100% = perfect) și <b>estimarea globală</b> (câte credeai că ai rezolvat, față de câte ai rezolvat). Scorul Brier măsoară eroarea pătratică a încrederilor (0 = perfect).</p>
-    <p class="sm">Limite: parametrii itemilor sunt estimați de autor, nu calibrați pe date reale; plafonul practic al testului este în jur de IQ 140–145. Rezultatul devine cu adevărat normat abia după calibrarea pe mii de participanți.</p>
+    <p class="sm">Testul folosește <b>testare adaptivă computerizată</b> pe un model de <b>teoria răspunsului la item (IRT, 3 parametri)</b>: fiecare item are discriminare <i>a</i>, dificultate <i>b</i> și probabilitate de ghicire <i>c</i>. După fiecare răspuns, abilitatea θ se estimează bayesian (EAP) și următorul item se alege cu dificultatea cea mai apropiată de θ. IQ = 100 + 15·θ; intervalul de 90% vine din eroarea standard.</p>
+    <p class="sm"><b>Metacogniția</b> are trei părți: <b>calibrarea</b> (încrederea medie minus acuratețea), <b>sensibilitatea</b> (cât de bine separă încrederea răspunsurile corecte de cele greșite: aria sub curba ROC de tip 2) și <b>estimarea globală</b>. Scorul Brier măsoară eroarea pătratică a încrederilor (0 = perfect).</p>
+    <p class="sm">Limite: parametrii itemilor sunt estimați, nu calibrați pe date reale; plafonul practic e în jur de IQ 140–145.</p>
   </details>
+</div>
+
+<!-- ================= ANTRENAMENT ================= -->
+<div class="scr" id="v-antrenament">
+  <h1>Antrenament</h1>
+  <p>Răspunzi, spui cât de sigur ești și afli imediat dacă ai avut dreptate și de ce. Nivelul crește după două răspunsuri corecte la rând și scade după o greșeală.</p>
+  <h3>Alege ce exersezi</h3>
+  <div class="chips" id="pDoms"></div>
+  <button class="btn" id="pGo">Începe antrenamentul</button>
+  <div class="note">Ce câștigi de aici, conform cercetării: devii mai bun la acest tip de probleme și, mai ales, <b>îți calibrezi încrederea</b>. Antrenamentul cu feedback la încredere îmbunătățește calibrarea, iar efectul s-a transferat și la sarcini neexersate (Carpenter și colab., 2019). Nu promitem că îți crește IQ-ul general: dovezile pentru asta sunt slabe.</div>
+  <div id="pLast"></div>
+</div>
+
+<!-- ================= LECȚII ================= -->
+<div class="scr" id="v-lectii">
+  <h1>Lecții</h1>
+  <p>Nouă lecții scurte, de câte 2–3 minute. Fiecare se termină cu un exercițiu.</p>
+  <div id="lList"></div>
+</div>
+
+<!-- ================= PROGRES ================= -->
+<div class="scr" id="v-progres">
+  <h1>Progresul tău</h1>
+  <p class="mut sm">Datele stau doar în acest browser, pe acest dispozitiv.</p>
+  <div id="gBody"></div>
 </div>
 
 </main>
@@ -186,51 +257,63 @@ const ri=(a,b)=>a+Math.floor(rng()*(b-a+1));
 const pick=a=>a[Math.floor(rng()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const pct=v=>Math.round(v*100)+'%';
 
 /* ---------- Matrici ---------- */
 const SH=['tri','sq','pent','hex','circ','star'],ATTRS=['shape','count','fill','size','rot'];
+const SHN={tri:'triunghi',sq:'pătrat',pent:'pentagon',hex:'hexagon',circ:'cerc',star:'stea'};
+const AN={shape:'forma',count:'numărul de figuri',fill:'umplerea',size:'mărimea',rot:'rotirea'};
 const SZ=[.62,.8,1],ROT=[0,20,40];
 const POS={1:{r:30,p:[[50,50]]},2:{r:18,p:[[28,50],[72,50]]},3:{r:16,p:[[50,28],[28,70],[72,70]]},4:{r:15,p:[[30,30],[70,30],[30,70],[70,70]]}};
 function polyPts(n,cx,cy,R,rot,star){const k=star?10:n,o=n===4&&!star?45:0,pts=[];for(let i=0;i<k;i++){const g=(-90+rot+o+i*360/k)*Math.PI/180,r=star&&i%2?R*.45:R;pts.push((cx+r*Math.cos(g)).toFixed(1)+','+(cy+r*Math.sin(g)).toFixed(1))}return`<polygon points="${pts.join(' ')}"/>`}
 function shp(s,cx,cy,R,rot){if(s==='circ')return`<circle cx="${cx}" cy="${cy}" r="${(R*.85).toFixed(1)}"/>`;return polyPts({tri:3,sq:4,pent:5,hex:6,star:5}[s],cx,cy,R,rot,s==='star')}
 function cellSVG(o,pool){const P=POS[o.count+1],R=P.r*SZ[o.size];return`<g class="f${o.fill}">${P.p.map(([x,y])=>shp(pool[o.shape],x,y,R,ROT[o.rot])).join('')}</g>`}
 function genMatrix(L){
-  let vary=L===1?[pick(['shape','count','fill'])]:shuffle(ATTRS).slice(0,L);
+  const vary=L===1?[pick(['shape','count','fill'])]:shuffle(ATTRS).slice(0,L);
   const rotV=vary.includes('rot'),pool=rotV?SH.filter(s=>s!=='circ'):SH;
-  const N={shape:pool.length,count:4,fill:3,size:3,rot:3},g={};
+  const N={shape:pool.length,count:4,fill:3,size:3,rot:3},g={},R={};
   for(const at of ATTRS){
     if(!vary.includes(at)){const v=at==='rot'?0:at==='size'?ri(1,2):at==='count'?ri(0,2):ri(0,N[at]-1);g[at]=[0,1,2].map(()=>[v,v,v]);continue}
     const rule=at==='shape'?'dist':rng()<.5?'prog':'dist';
-    if(rule==='dist'){const vs=shuffle([...Array(N[at]).keys()]).slice(0,3);g[at]=[0,1,2].map(r=>[0,1,2].map(c=>vs[(r+c)%3]))}
-    else{const d=rng()<.5?1:-1;g[at]=[0,1,2].map(()=>{const s=d>0?ri(0,N[at]-3):ri(2,N[at]-1);return[s,s+d,s+2*d]})}
+    if(rule==='dist'){const vs=shuffle([...Array(N[at]).keys()]).slice(0,3);R[at]={rule,vs};g[at]=[0,1,2].map(r=>[0,1,2].map(c=>vs[(r+c)%3]))}
+    else{const d=rng()<.5?1:-1;R[at]={rule,d};g[at]=[0,1,2].map(()=>{const s=d>0?ri(0,N[at]-3):ri(2,N[at]-1);return[s,s+d,s+2*d]})}
   }
   const cell=(r,c)=>Object.fromEntries(ATTRS.map(a=>[a,g[a][r][c]]));
   const ans=cell(2,2),mut=ATTRS.filter(a=>a!=='rot'||rotV),K=o=>ATTRS.map(a=>o[a]).join();
   const opts=[ans],seen=new Set([K(ans)]);let guard=0;
   while(opts.length<8&&guard++<500){const b={...pick(opts)},a=pick(mut);let v;do v=ri(0,N[a]-1);while(v===b[a]);b[a]=v;if(!seen.has(K(b))){seen.add(K(b));opts.push(b)}}
+  const VL={shape:i=>SHN[pool[i]],count:i=>String(i+1),fill:i=>['goală','gri','neagră'][i],size:i=>['mică','medie','mare'][i],rot:i=>ROT[i]+'°'};
+  const UP={fill:'se închide la culoare',rot:'se rotește mai mult'},DN={fill:'se deschide la culoare',rot:'se rotește înapoi'};
+  const li=vary.map(at=>{const r=R[at],row=g[at][2];return r.rule==='prog'
+    ?`<li><b>${cap(AN[at])}</b> ${r.d>0?(UP[at]||'crește'):(DN[at]||'scade')} cu câte un pas spre dreapta, pe fiecare rând. Pe ultimul rând: ${VL[at](row[0])} → ${VL[at](row[1])} → <b>${VL[at](row[2])}</b>.</li>`
+    :`<li><b>${cap(AN[at])}</b>: fiecare rând are aceleași trei variante (${r.vs.map(VL[at]).join(', ')}), câte una pe coloană. Pe ultimul rând lipsește <b>${VL[at](row[2])}</b>.</li>`});
+  const fx=ATTRS.filter(a=>!vary.includes(a)&&a!=='rot');
+  if(fx.length)li.push(`<li>${cap(fx.map(a=>AN[a]).join(', '))} ${fx.length>1?'rămân':'rămâne'} la fel peste tot.</li>`);
+  const ex=`<p>Regulile, pe proprietăți:</p><ul>${li.join('')}</ul><p>Deci celula lipsă are: ${ans.count+1} × ${VL.shape(ans.shape)}, ${VL.fill(ans.fill)}, ${VL.size(ans.size)}${rotV?', rotit '+VL.rot(ans.rot):''}.</p><p class="method">Metoda: nu privi figura întreagă. Ia fiecare proprietate pe rând, găsește-i regula pe rânduri, apoi elimină variantele care încalcă vreo regulă.</p>`;
   const sh=shuffle(opts);
-  return{cells:[0,1,2].map(r=>[0,1,2].map(c=>cell(r,c))),opts:sh,ans:sh.indexOf(ans),pool};
+  return{cells:[0,1,2].map(r=>[0,1,2].map(c=>cell(r,c))),opts:sh,ans:sh.indexOf(ans),pool,ex};
 }
-function matrixSVG(m,hideLast){let s='<g class="grid"><rect class="fr" x="3" y="3" width="300" height="300" rx="6"/>';for(let i=1;i<3;i++)s+=`<line x1="${3+i*100}" y1="3" x2="${3+i*100}" y2="303"/><line x1="3" y1="${3+i*100}" x2="303" y2="${3+i*100}"/>`;s+='</g>';
+function matrixSVG(m,hideLast,showAns){let s='<g class="grid"><rect class="fr" x="3" y="3" width="300" height="300" rx="6"/>';for(let i=1;i<3;i++)s+=`<line x1="${3+i*100}" y1="3" x2="${3+i*100}" y2="303"/><line x1="3" y1="${3+i*100}" x2="303" y2="${3+i*100}"/>`;s+='</g>';
   for(let r=0;r<3;r++)for(let c=0;c<3;c++){if(r===2&&c===2&&hideLast){s+=`<text class="q pulse" x="253" y="269" text-anchor="middle">?</text>`;continue}s+=`<g transform="translate(${3+c*100} ${3+r*100})">${cellSVG(m.cells[r][c],m.pool)}</g>`}return s}
 
 /* ---------- Serii numerice ---------- */
-function genSeries(L){let s=[],n,t,d;
+function genSeries(L){let s=[],t,d,ex='';
   switch(L){
-  case 1:{d=ri(2,9)*(rng()<.3?-1:1);t=d<0?ri(60,90):ri(2,30);for(let i=0;i<6;i++)s.push(t+i*d);break}
-  case 2:{const a=ri(1,4),k=ri(2,3);for(let i=0;i<6;i++)s.push(a*k**i);break}
-  case 3:{t=ri(1,12);d=ri(1,4);const st=ri(1,3);for(let i=0;i<7;i++){s.push(t);t+=d+i*st}break}
-  case 4:{s=[ri(1,5),ri(2,9)];while(s.length<8)s.push(s.at(-1)+s.at(-2));break}
-  case 5:{const a1=ri(1,10),d1=ri(2,5),a2=ri(25,45),d2=ri(1,4);for(let i=0;i<9;i++)s.push(i%2?a2-d2*((i-1)/2):a1+d1*(i/2));break}
-  case 6:{t=ri(1,9);d=ri(1,3);for(let i=0;i<7;i++){s.push(t);t+=d;d*=2}break}
-  case 7:{const k=pick([2,3]),c=pick([-1,1,2,-2,3]);t=ri(2,5);for(let i=0;i<6;i++){s.push(t);t=t*k+c}break}
-  case 8:{const p=ri(2,6),q=pick([2,3]);t=ri(1,6);for(let i=0;i<7;i++){s.push(t);t=i%2?t*q:t+p}break}
-  case 9:{const p=ri(2,5),r=ri(1,4);t=ri(2,6);for(let i=0;i<8;i++){s.push(t);t=i%3===0?t+p:i%3===1?t*2:t-r}break}
+  case 1:{d=ri(2,9)*(rng()<.3?-1:1);t=d<0?ri(60,90):ri(2,30);for(let i=0;i<6;i++)s.push(t+i*d);ex=d>0?`Se adună ${d} la fiecare pas: ${s[4]} + ${d} = ${s[5]}.`:`Se scade ${-d} la fiecare pas: ${s[4]} − ${-d} = ${s[5]}.`;break}
+  case 2:{const a=ri(1,4),k=ri(2,3);for(let i=0;i<6;i++)s.push(a*k**i);ex=`Fiecare termen se înmulțește cu ${k}: ${s[4]} × ${k} = ${s[5]}.`;break}
+  case 3:{t=ri(1,12);d=ri(1,4);const st=ri(1,3);for(let i=0;i<7;i++){s.push(t);t+=d+i*st}const df=s.slice(1).map((v,i)=>v-s[i]);ex=`Diferențele dintre termeni cresc cu ${st}: ${df.slice(0,-1).join(', ')}. Următoarea diferență e ${df.at(-1)}, deci ${s[5]} + ${df.at(-1)} = ${s[6]}.`;break}
+  case 4:{s=[ri(1,5),ri(2,9)];while(s.length<8)s.push(s.at(-1)+s.at(-2));ex=`Fiecare termen e suma celor doi de dinainte (ca șirul lui Fibonacci): ${s[5]} + ${s[6]} = ${s[7]}.`;break}
+  case 5:{const a1=ri(1,10),d1=ri(2,5),a2=ri(25,45),d2=ri(1,4);for(let i=0;i<9;i++)s.push(i%2?a2-d2*((i-1)/2):a1+d1*(i/2));ex=`Sunt două șiruri intercalate. Pozițiile 1, 3, 5… cresc cu ${d1}; pozițiile 2, 4, 6… scad cu ${d2}. Urmează poziția 9, din primul șir: ${s[6]} + ${d1} = ${s[8]}.`;break}
+  case 6:{t=ri(1,9);d=ri(1,3);for(let i=0;i<7;i++){s.push(t);t+=d;d*=2}const df=s.slice(1).map((v,i)=>v-s[i]);ex=`Diferențele se dublează: ${df.slice(0,-1).join(', ')}. Următoarea e ${df.at(-1)}: ${s[5]} + ${df.at(-1)} = ${s[6]}.`;break}
+  case 7:{const k=pick([2,3]),c=pick([-1,1,2,-2,3]);t=ri(2,5);for(let i=0;i<6;i++){s.push(t);t=t*k+c}const op=`× ${k} ${c>0?'+':'−'} ${Math.abs(c)}`;ex=`Regula e „${op}”: ${s[0]} ${op} = ${s[1]}, ${s[1]} ${op} = ${s[2]}… Deci ${s[4]} ${op} = ${s[5]}.`;break}
+  case 8:{const p=ri(2,6),q=pick([2,3]);t=ri(1,6);for(let i=0;i<7;i++){s.push(t);t=i%2?t*q:t+p}ex=`Operațiile alternează: +${p}, apoi ×${q}, apoi iar +${p}… Acum urmează ×${q}: ${s[5]} × ${q} = ${s[6]}.`;break}
+  case 9:{const p=ri(2,5),r=ri(1,4);t=ri(2,6);for(let i=0;i<8;i++){s.push(t);t=i%3===0?t+p:i%3===1?t*2:t-r}ex=`Se repetă un ciclu de trei operații: +${p}, ×2, −${r}. Urmează +${p}: ${s[6]} + ${p} = ${s[7]}.`;break}
   }
   const ans=s.pop(),last=s.at(-1),dl=last-s.at(-2);
   const c=[last+dl,ans+1,ans-1,ans+dl,ans-dl,ans+2,ans-2,ans*2,Math.round(ans/2),ans+10,ans-10].filter((v,i,a)=>v!==ans&&a.indexOf(v)===i);
   const ds=[c[0],...shuffle(c.slice(1))].slice(0,5),opts=shuffle([ans,...ds]);
-  return{seq:s,opts,ans:opts.indexOf(ans)};
+  return{seq:s,opts,ans:opts.indexOf(ans),ex:`<p>${ex}</p><p class="method">Metoda: scrie diferențele dintre termeni. Dacă nu ies simple, încearcă rapoartele. Dacă par haotice, separă pozițiile pare de cele impare sau caută un ciclu de operații.</p>`};
 }
 
 /* ---------- Rotație mentală ---------- */
@@ -242,153 +325,281 @@ const DIRS=[[1,0],[-1,0],[0,1],[0,-1]],has=(cs,x,y)=>cs.some(c=>c[0]===x&&c[1]==
 function polyo(n){const cs=[[0,0]];while(cs.length<n){const[x,y]=pick(cs),[dx,dy]=pick(DIRS);if(!has(cs,x+dx,y+dy))cs.push([x+dx,y+dy])}return nrm(cs)}
 function conn(cs){const seen=[cs[0]],st=[cs[0]];while(st.length){const[x,y]=st.pop();for(const[dx,dy]of DIRS){const q=cs.find(c=>c[0]===x+dx&&c[1]===y+dy);if(q&&!seen.includes(q)){seen.push(q);st.push(q)}}}return seen.length===cs.length}
 function genSpatial(L){const n=L+4;let T,g=0;do T=polyo(n);while(cong(T,mir(T))&&g++<300);
-  const M=mir(T),ans=rotN(T,ri(1,3)),opts=[ans],ks=new Set([key(ans)]);
-  const add=cs=>{const k=key(cs);if(!ks.has(k)){ks.add(k);opts.push(nrm(cs))}};
-  for(const k of shuffle([0,1,2,3]))if(opts.length<3)add(rotN(M,k));
-  let gg=0;while(opts.length<4&&gg++<2000){const cs=T.map(c=>c.slice());cs.splice(ri(0,n-1),1);if(!conn(cs))continue;const[x,y]=pick(cs),[dx,dy]=pick(DIRS);if(has(cs,x+dx,y+dy))continue;cs.push([x+dx,y+dy]);if(cong(cs,T)||cong(cs,M))continue;add(rotN(cs,ri(0,3)))}
-  const sh=shuffle(opts);return{T,opts:sh,ans:sh.indexOf(ans)};
+  const M=mir(T),k=ri(1,3),ans=rotN(T,k),opts=[[ans,'ok']],ks=new Set([key(ans)]);
+  const add=(cs,kind)=>{const kk=key(cs);if(!ks.has(kk)){ks.add(kk);opts.push([nrm(cs),kind])}};
+  for(const j of shuffle([0,1,2,3]))if(opts.length<3)add(rotN(M,j),'mir');
+  let gg=0;while(opts.length<4&&gg++<2000){const cs=T.map(c=>c.slice());cs.splice(ri(0,n-1),1);if(!conn(cs))continue;const[x,y]=pick(cs),[dx,dy]=pick(DIRS);if(has(cs,x+dx,y+dy))continue;cs.push([x+dx,y+dy]);if(cong(cs,T)||cong(cs,M))continue;add(rotN(cs,ri(0,3)),'alt')}
+  const sh=shuffle(opts);
+  const ex=`<p>Varianta corectă e figura ${k===2?'întoarsă cu 180° (cu capul în jos)':'rotită cu 90° (un sfert de tură)'}. Variantele marcate „oglindită” sunt imaginea în oglindă: ca mâna stângă față de dreapta, oricât le-ai roti, nu se suprapun. Varianta „diferită” are un pătrățel mutat.</p><p class="method">Metoda: alege un detaliu unic (un capăt lung, un colț izolat) și verifică de ce parte a figurii se află după rotire. Nu roti toată figura în minte, ci doar acel reper.</p>`;
+  return{T,opts:sh.map(o=>o[0]),kinds:sh.map(o=>o[1]),ans:sh.findIndex(o=>o[1]==='ok'),ex};
 }
 function polySVG(cs,box){const w=Math.max(...cs.map(c=>c[0]))+1,h=Math.max(...cs.map(c=>c[1]))+1,ox=(box-w)/2,oy=(box-h)/2;
-  return`<svg viewBox="-0.3 -0.3 ${box+.6} ${box+.6}"><g class="f1" style="stroke-width:.06">${cs.map(([x,y])=>`<rect x="${x+ox}" y="${y+oy}" width="1" height="1" style="stroke-width:.07"/>`).join('')}</g></svg>`}
+  return`<svg viewBox="-0.3 -0.3 ${box+.6} ${box+.6}"><g class="f1">${cs.map(([x,y])=>`<rect x="${x+ox}" y="${y+oy}" width="1" height="1" style="stroke-width:.07"/>`).join('')}</g></svg>`}
 
 /* ---------- Logică și limbaj (primul răspuns e cel corect) ---------- */
 const VERB=[
-{q:'Pasăre : cuib = albină : ?',o:['stup','miere','floare','polen'],b:-2.0},
-{q:'Ceas : timp = termometru : ?',o:['temperatură','căldură','mercur','vreme'],b:-1.6},
-{q:'Care cuvânt nu se potrivește cu celelalte?',o:['cartof','măr','cireașă','prună','pară'],b:-1.4},
-{q:'Ana e mai înaltă decât Bogdan. Cristi e mai scund decât Bogdan. Dana e mai înaltă decât Ana. Cine este al doilea ca înălțime?',o:['Ana','Dana','Bogdan','Cristi'],b:-0.6},
-{q:'Arunci de 5 ori o monedă corectă și iese de fiecare dată „cap”. Care e probabilitatea ca a șasea aruncare să fie tot „cap”?',o:['1/2','mai mică de 1/2','mai mare de 1/2','1/64'],b:-0.4},
-{q:'Un fermier are 17 oi. Toate în afară de 9 mor. Câte oi îi rămân?',o:['9','8','17','0'],b:-0.3},
-{q:'Un petic de nuferi își dublează suprafața în fiecare zi și acoperă tot lacul în 48 de zile. În câte zile acoperă jumătate din lac?',o:['47','24','46','36'],b:0.0},
-{q:'„Efemer” înseamnă cel mai aproape:',o:['trecător','fragil','ușor','etern'],b:0.1},
-{q:'Un caiet și un pix costă împreună 11 lei. Caietul costă cu 10 lei mai mult decât pixul. Cât costă pixul?',o:['0,50 lei','1 leu','1,50 lei','0,10 lei'],b:0.2},
-{q:'5 mașini fac 5 piese în 5 minute. În cât timp fac 100 de mașini 100 de piese?',o:['5 minute','100 de minute','20 de minute','1 minut'],b:0.3},
-{q:'Toți florarii sunt artiști. Unii artiști sunt pictori. Ce rezultă cu necesitate?',o:['Nimic sigur despre florari și pictori','Unii florari sunt pictori','Niciun florar nu e pictor','Toți pictorii sunt florari'],b:0.4},
-{q:'Arhipelag : insulă = constelație : ?',o:['stea','galaxie','cer','orbită'],b:0.4},
-{q:'Care este negația propoziției „Toți studenții au promovat”?',o:['Cel puțin un student nu a promovat','Niciun student nu a promovat','Unii studenți au promovat','Toți studenții au picat'],b:0.6},
-{q:'Dacă ieri a fost cu două zile după luni, ce zi va fi poimâine?',o:['sâmbătă','vineri','duminică','joi'],b:0.6},
-{q:'Unele A sunt B. Niciun B nu este C. Ce rezultă cu necesitate?',o:['Unele A nu sunt C','Niciun A nu este C','Unele A sunt C','Toți C sunt A'],b:0.9},
-{q:'3 pisici prind 3 șoareci în 3 minute. Câte pisici prind 100 de șoareci în 100 de minute, în același ritm?',o:['3','100','33','300'],b:1.0},
-{q:'Mâine este cu trei zile înainte de ziua care urmează după sâmbătă. Ce zi a fost ieri?',o:['marți','miercuri','luni','joi'],b:1.2},
-{q:'Pe o insulă, cavalerii spun mereu adevărul, iar mincinoșii mint mereu. A spune: „Eu și B suntem amândoi mincinoși.” Ce sunt A și B?',o:['A mincinos, B cavaler','amândoi mincinoși','A cavaler, B mincinos','amândoi cavaleri'],b:1.4},
-{q:'Fiecare carte are o literă pe o față și un număr pe cealaltă. Regula: „Dacă pe o față e vocală, pe cealaltă e număr par.” Vezi cărțile E, K, 4, 7. Pe care trebuie să le întorci, minim, ca să verifici regula?',o:['E și 7','E și 4','doar E','E, 4 și 7'],b:1.6}];
+{q:'Pasăre : cuib = albină : ?',o:['stup','miere','floare','polen'],b:-2.0,e:'Cuibul e casa păsării; stupul e casa albinei. Relația este „animal → locuința lui”. Mierea și polenul sunt legate de albină, dar printr-o altă relație.'},
+{q:'Ceas : timp = termometru : ?',o:['temperatură','căldură','mercur','vreme'],b:-1.6,e:'Ceasul măsoară timpul; termometrul măsoară temperatura. Relația este „instrument → ce măsoară”. Mercurul e o capcană: e materialul din care e făcut, nu ce măsoară.'},
+{q:'Care cuvânt nu se potrivește cu celelalte?',o:['cartof','măr','cireașă','prună','pară'],b:-1.4,e:'Cartoful e o legumă (un tubercul); celelalte sunt fructe.'},
+{q:'Ana e mai înaltă decât Bogdan. Cristi e mai scund decât Bogdan. Dana e mai înaltă decât Ana. Cine este al doilea ca înălțime?',o:['Ana','Dana','Bogdan','Cristi'],b:-0.6,e:'Ordinea este Dana > Ana > Bogdan > Cristi, deci a doua e Ana. Metoda: desenează o linie și așază numele pe rând, pe măsură ce citești.'},
+{q:'Arunci de 5 ori o monedă corectă și iese de fiecare dată „cap”. Care e probabilitatea ca a șasea aruncare să fie tot „cap”?',o:['1/2','mai mică de 1/2','mai mare de 1/2','1/64'],b:-0.4,e:'Aruncările sunt independente: moneda nu are memorie. 1/64 este probabilitatea ca toate cele 6 aruncări să iasă cap, calculată dinainte, adică altă întrebare. Greșeala opusă se numește „eroarea jucătorului”.'},
+{q:'Un fermier are 17 oi. Toate în afară de 9 mor. Câte oi îi rămân?',o:['9','8','17','0'],b:-0.3,e:'„Toate în afară de 9 mor” înseamnă că 9 supraviețuiesc. Capcana: faci automat 17 − 9.'},
+{q:'Un petic de nuferi își dublează suprafața în fiecare zi și acoperă tot lacul în 48 de zile. În câte zile acoperă jumătate din lac?',o:['47','24','46','36'],b:0.0,e:'Dacă se dublează zilnic, cu o zi înainte de final acoperea exact jumătate: ziua 47. Răspunsul 24 vine din gândirea liniară aplicată unei creșteri exponențiale.'},
+{q:'„Efemer” înseamnă cel mai aproape:',o:['trecător','fragil','ușor','etern'],b:0.1,e:'Efemer înseamnă de scurtă durată, trecător (din greacă: „care ține o zi”). „Fragil” are o atmosferă asemănătoare, dar înseamnă ușor de spart.'},
+{q:'Un caiet și un pix costă împreună 11 lei. Caietul costă cu 10 lei mai mult decât pixul. Cât costă pixul?',o:['0,50 lei','1 leu','1,50 lei','0,10 lei'],b:0.2,e:'Pixul costă x, caietul x + 10, deci 2x + 10 = 11 și x = 0,50 lei. Verificare: dacă pixul ar costa 1 leu, caietul ar costa 11 lei și totalul ar fi 12. E o problemă din Testul de reflecție cognitivă (Frederick, 2005): răspunsul care îți vine primul e greșit.'},
+{q:'5 mașini fac 5 piese în 5 minute. În cât timp fac 100 de mașini 100 de piese?',o:['5 minute','100 de minute','20 de minute','1 minut'],b:0.3,e:'Fiecare mașină face o piesă în 5 minute. 100 de mașini, lucrând în paralel, fac 100 de piese tot în 5 minute.'},
+{q:'Toți florarii sunt artiști. Unii artiști sunt pictori. Ce rezultă cu necesitate?',o:['Nimic sigur despre florari și pictori','Unii florari sunt pictori','Niciun florar nu e pictor','Toți pictorii sunt florari'],b:0.4,e:'Artiștii care sunt pictori pot fi cu totul alții decât florarii. „Unii florari sunt pictori” poate fi adevărat, dar nu rezultă cu necesitate. Metoda: desenează cercuri (diagrame Venn) și caută un desen în care premisele sunt adevărate, iar concluzia falsă.'},
+{q:'Arhipelag : insulă = constelație : ?',o:['stea','galaxie','cer','orbită'],b:0.4,e:'Un arhipelag e format din insule; o constelație e formată din stele. Relația este „întreg → părțile lui”. Galaxia e tot un întreg, nu o parte.'},
+{q:'Care este negația propoziției „Toți studenții au promovat”?',o:['Cel puțin un student nu a promovat','Niciun student nu a promovat','Unii studenți au promovat','Toți studenții au picat'],b:0.6,e:'Ca „toți au promovat” să fie falsă, ajunge un singur student care n-a promovat. „Niciunul n-a promovat” e o afirmație mult mai puternică decât negația.'},
+{q:'Dacă ieri a fost cu două zile după luni, ce zi va fi poimâine?',o:['sâmbătă','vineri','duminică','joi'],b:0.6,e:'Două zile după luni este miercuri, deci ieri a fost miercuri, azi e joi și poimâine e sâmbătă.'},
+{q:'Unele A sunt B. Niciun B nu este C. Ce rezultă cu necesitate?',o:['Unele A nu sunt C','Niciun A nu este C','Unele A sunt C','Toți C sunt A'],b:0.9,e:'A-urile care sunt B nu pot fi C, deci cel puțin unele A nu sunt C. Despre celelalte A nu știm nimic, așa că „niciun A nu e C” nu rezultă.'},
+{q:'3 pisici prind 3 șoareci în 3 minute. Câte pisici prind 100 de șoareci în 100 de minute, în același ritm?',o:['3','100','33','300'],b:1.0,e:'O pisică prinde un șoarece la 3 minute, deci aproximativ 33 în 100 de minute. Trei pisici prind aproximativ 100. Rămân 3 pisici.'},
+{q:'Mâine este cu trei zile înainte de ziua care urmează după sâmbătă. Ce zi a fost ieri?',o:['marți','miercuri','luni','joi'],b:1.2,e:'Ziua de după sâmbătă e duminică. Trei zile înainte de duminică e joi. Mâine e joi, deci azi e miercuri și ieri a fost marți. Metoda: descompune fraza în bucăți și rezolv-o de la coadă.'},
+{q:'Pe o insulă, cavalerii spun mereu adevărul, iar mincinoșii mint mereu. A spune: „Eu și B suntem amândoi mincinoși.” Ce sunt A și B?',o:['A mincinos, B cavaler','amândoi mincinoși','A cavaler, B mincinos','amândoi cavaleri'],b:1.4,e:'Dacă A ar fi cavaler, ar spune adevărul, deci ar fi mincinos: contradicție. Așadar A minte, iar afirmația lui e falsă: nu sunt amândoi mincinoși. Cum A e mincinos, B e cavaler.'},
+{q:'Fiecare carte are o literă pe o față și un număr pe cealaltă. Regula: „Dacă pe o față e vocală, pe cealaltă e număr par.” Vezi cărțile E, K, 4, 7. Pe care trebuie să le întorci, minim, ca să verifici regula?',o:['E și 7','E și 4','doar E','E, 4 și 7'],b:1.6,e:'Întorci doar cărțile care ar putea încălca regula: E (dacă are impar pe spate) și 7 (dacă are vocală pe spate). Cartea 4 nu poate încălca regula: aceasta nu spune nimic despre ce e în spatele unui număr par. E celebra sarcină Wason; doar o mică parte dintre oameni o rezolvă corect.'}];
 
 /* ---------- Domenii, IRT ---------- */
 const DOM={
- mat:{n:'Matrice vizuale',a:1.3,t:90,B:[-1.6,-0.7,0.2,1.0,1.8],d:'Vezi o grilă 3×3 cu figuri care se schimbă după reguli, pe rânduri. Alege, din 8 variante, figura care completează celula lipsă.',tip:'Urmărește separat fiecare proprietate: formă, număr, umplere, mărime, rotire. Fiecare are propria regulă pe rând.'},
- ser:{n:'Serii numerice',a:1.1,t:75,B:[-1.9,-1.2,-0.6,-0.1,0.3,0.7,1.0,1.4,1.9],d:'Vezi un șir de numere construit după o regulă. Alege numărul care urmează.',tip:'Uită-te la diferențe, la rapoarte și la pozițiile pare și impare separat.'},
- spa:{n:'Rotație mentală',a:1.0,t:45,B:[-1.3,-0.6,0.1,0.7,1.3],d:'Vezi o figură din pătrățele. Doar una dintre cele patru variante este aceeași figură, rotită în plan. Celelalte sunt oglindite sau ușor diferite.',tip:'Rotirea e permisă, oglindirea nu. Fixează-te pe un colț distinctiv și urmărește-l.'},
- ver:{n:'Logică și limbaj',a:0.9,t:75,d:'Analogii, sens al cuvintelor, silogisme și probleme scurte de logică.',tip:'Unele întrebări au un răspuns „intuitiv” greșit. Merită să verifici o dată înainte să alegi.'},
- wm:{n:'Memorie de lucru',a:1.1,t:40,B:[-2.0,-1.3,-0.6,0.1,0.8,1.5,2.2],d:'Vor apărea cifre, una câte una. La final scrie-le în ordine inversă: ultima prima.',tip:'Exemplu: vezi 3 · 8 · 1, scrii 1 8 3. Spune-le în gând, grupate câte două sau trei.'}};
-const ORDER=['mat','ser','spa','ver','wm'],NI=20;
+ mat:{n:'Matrice vizuale',a:1.3,t:90,B:[-1.6,-0.7,0.2,1.0,1.8],d:'Vezi o grilă 3×3 cu figuri care se schimbă după reguli, pe rânduri. Alege, din 8 variante, figura care completează celula lipsă.',tip:'Urmărește separat fiecare proprietate: formă, număr, umplere, mărime, rotire. Fiecare are propria regulă pe rând.',
+   adv:['Rezolvă metodic: o proprietate o dată (formă, număr, umplere, mărime, rotire), nu figura întreagă.','Înainte să te uiți la variante, încearcă să desenezi în minte răspunsul. Apoi caută-l.','Folosește eliminarea: fiecare regulă găsită taie câteva variante.','Exersează zilnic câte 5 matrice în Antrenament, urcând un nivel când rezolvi două la rând.']},
+ ser:{n:'Serii numerice',a:1.1,t:75,B:[-1.9,-1.2,-0.6,-0.1,0.3,0.7,1.0,1.4,1.9],d:'Vezi un șir de numere construit după o regulă. Alege numărul care urmează.',tip:'Uită-te la diferențe, la rapoarte și la pozițiile pare și impare separat.',
+   adv:['Ai o listă fixă de verificări: diferențe, diferențele diferențelor, rapoarte, poziții pare și impare, cicluri de operații.','Calculul mintal rapid ajută mult: exersează tabla înmulțirii până la 20 și puterile lui 2 și 3.','După ce găsești regula, verific-o pe tot șirul, nu doar pe ultimii termeni.']},
+ spa:{n:'Rotație mentală',a:1.0,t:45,B:[-1.3,-0.6,0.1,0.7,1.3],d:'Vezi o figură din pătrățele. Doar una dintre cele patru variante e aceeași figură, rotită în plan. Celelalte sunt oglindite sau ușor diferite.',tip:'Rotirea e permisă, oglindirea nu. Fixează-te pe un colț distinctiv și urmărește-l.',
+   adv:['Alege un reper (un capăt lung, un colț izolat) și urmărește doar reperul în timpul rotirii.','Verifică „partea”: reperul e la stânga sau la dreapta restului figurii? Oglindirea schimbă partea.','Abilitatea spațială se antrenează bine: puzzle-uri 3D, jocuri de tip Tetris, origami, desen tehnic, chiar și orientarea pe hartă fără GPS.']},
+ ver:{n:'Logică și limbaj',a:0.9,t:75,d:'Analogii, sensul cuvintelor, silogisme și probleme scurte de logică.',tip:'Unele întrebări au un răspuns „intuitiv” greșit. Merită să verifici o dată înainte să alegi.',
+   adv:['Când răspunsul vine instant la o problemă pusă într-un test, oprește-te 5 secunde și verifică-l. E exact momentul în care greșim cel mai des.','La silogisme, desenează cercuri și caută un contraexemplu.','Citește zilnic texte dense (știință, eseuri) și notează cuvintele noi: vocabularul crește doar prin expunere.']},
+ wm:{n:'Memorie de lucru',a:1.1,t:40,B:[-2.0,-1.3,-0.6,0.1,0.8,1.5,2.2],d:'Vor apărea cifre, una câte una. La final scrie-le în ordine inversă: ultima prima.',tip:'Exemplu: vezi 3 · 8 · 1, scrii 1 8 3. Spune-le în gând, grupate câte două sau trei.',
+   adv:['Grupează cifrele în pachete de 2–3 („chunking”): 7-4-9-2-5 devine 74-92-5.','Repetă-le în gând, cu ritm, cât timp apar. Vizualizează-le scrise pe o tablă, apoi citește tabla de la dreapta.','Somnul și lipsa stresului contează mult: memoria de lucru scade vizibil când ești obosit.']}};
+const ORDER=['mat','ser','spa','ver','wm'],NI=20,VB=[-1.6,-0.7,0,0.6,1.3];
 const CONF=[[20,'Am ghicit'],[40,'Puțin'],[60,'Mediu'],[80,'Destul'],[100,'Sigur']];
 const GRID=[];for(let t=-4;t<=4.0001;t+=.05)GRID.push(t);
 const Pr=(it,t)=>it.c+(1-it.c)/(1+Math.exp(-1.7*it.a*(t-it.b)));
 function eap(rs){let w=GRID.map(t=>Math.exp(-t*t/2));for(const r of rs)w=w.map((x,i)=>{const p=Pr(r,GRID[i]);return x*(r.ok?p:1-p)});const s=w.reduce((a,b)=>a+b,0),m=w.reduce((a,x,i)=>a+x*GRID[i],0)/s;return{t:m,se:Math.sqrt(w.reduce((a,x,i)=>a+x*(GRID[i]-m)**2,0)/s)}}
 const Phi=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
 const iq=t=>Math.round(100+15*t);
+const nLv=d=>d==='ver'?VB.length:DOM[d].B.length;
 
-/* ---------- Stare și flux ---------- */
-let S,it,tmr,wmTO=[];
-const show=id=>{document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===id));scrollTo(0,0)};
+/* ---------- Stocare locală ---------- */
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const PK='iqmeta.prac.v1';
+const loadP=()=>{const p=LS.get(PK,{});p.dom=p.dom||{};p.conf=p.conf||[];p.days=p.days||[];p.read=p.read||[];return p};
+function streak(days){const set=new Set(days);let n=0;const d=new Date();if(!set.has(today()))d.setDate(d.getDate()-1);for(;;){const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;if(!set.has(k))break;n++;d.setDate(d.getDate()-1)}return n}
+
+/* ---------- Construirea itemilor ---------- */
+function makeItem(dom,L,used){
+  const D=DOM[dom],x={dom,a:D.a,sel:null,lvl:L};
+  if(dom==='ver'){const tgt=VB[L-1]+(rng()-.5)*.4;let free=VERB.map((v,i)=>i).filter(i=>!used.includes(i));if(!free.length){used.length=0;free=VERB.map((v,i)=>i)}
+    const i=free.sort((p,q)=>Math.abs(VERB[p].b-tgt)-Math.abs(VERB[q].b-tgt))[0];used.push(i);const v=VERB[i],o=shuffle(v.o);
+    return Object.assign(x,{b:v.b,c:1/o.length,vi:i,opts:o,ans:o.indexOf(v.o[0]),q:v.q,ex:`<p>${esc(v.e)}</p>`})}
+  x.b=D.B[L-1];
+  if(dom==='mat')return Object.assign(x,genMatrix(L),{c:1/8});
+  if(dom==='ser')return Object.assign(x,genSeries(L),{c:1/6});
+  if(dom==='spa')return Object.assign(x,genSpatial(L),{c:1/4});
+  const n=L+2,ds=[];while(ds.length<n){const y=ri(0,9);if(y!==ds.at(-1))ds.push(y)}
+  return Object.assign(x,{c:0,ds,entry:'',ex:`<p>Șirul a fost ${ds.join(' ')}, deci invers: <b>${ds.slice().reverse().join(' ')}</b>.</p><p class="method">Metoda: grupează cifrele câte 2–3 și repetă-le în gând cât timp apar. Apoi „citește” grupurile de la coadă.</p>`});
+}
+const qText=x=>({mat:'Ce figură completează celula lipsă?',ser:'Ce număr urmează?',spa:'Care variantă e aceeași figură, doar rotită (nu oglindită)?',ver:x.q,wm:`Scrie cele ${x.ds?.length} cifre în ordine inversă.`})[x.dom];
+const boxOf=x=>Math.max(...[x.T,...x.opts].flat().flat())+1;
+function stimHTML(x){
+  if(x.dom==='mat')return`<svg viewBox="0 0 306 306" role="img" aria-label="Matrice 3 pe 3">${matrixSVG(x,1)}</svg>`;
+  if(x.dom==='ser')return`<div class="seq">${x.seq.join(',  ')}, <span style="color:var(--acc)">?</span></div>`;
+  if(x.dom==='spa')return`<div style="width:min(60%,200px)">${polySVG(x.T,boxOf(x))}</div>`;
+  return'';
+}
+function optsHTML(x,reveal){
+  const cls={mat:'',ser:'num',spa:'sp',ver:'txt'}[x.dom],box=x.dom==='spa'?boxOf(x):0,KN={ok:'rotită',mir:'oglindită',alt:'diferită'};
+  const inner=o=>x.dom==='mat'?`<svg viewBox="0 0 100 100">${cellSVG(o,x.pool)}</svg>`:x.dom==='spa'?polySVG(o,box):esc(o);
+  return`<div class="opts ${cls}">${x.opts.map((o,i)=>{const c=reveal?(i===x.ans?'right':i===x.sel?'wrong':''):'';
+    return`<button class="opt ${c}" data-i="${i}" aria-pressed="${!reveal&&i===x.sel}" aria-label="Varianta ${i+1}${reveal&&i===x.ans?', corectă':''}" ${reveal?'disabled':''}>${inner(o)}${reveal&&x.kinds?`<small>${KN[x.kinds[i]]}</small>`:''}</button>`}).join('')}</div>`;
+}
+const isOk=x=>x.dom==='wm'?x.entry===x.ds.slice().reverse().join(''):x.sel===x.ans;
+
+/* ---------- Ecran de item (test și antrenament) ---------- */
+let mode,S,P,it,CUR,tmr,wmTO=[];
+const show=id=>{document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===id));document.body.classList.toggle('t',!id.startsWith('v-'));scrollTo(0,0)};
 const stopT=()=>{clearInterval(tmr);wmTO.forEach(clearTimeout);wmTO=[]};
 function startT(sec,end){stopT();const t0=performance.now(),bar=$('#tbar');bar.style.width='100%';tmr=setInterval(()=>{const f=(performance.now()-t0)/1e3/sec;bar.style.width=Math.max(0,100-f*100)+'%';if(f>=1){stopT();end()}},200)}
-
-function nextItem(){
-  if(S.rs.length>=NI){show('s-post');return}
-  const dom=ORDER[S.rs.length%5];
-  if(!S.seen[dom]){S.seen[dom]=1;const k=ORDER.indexOf(dom)+1;$('#bStep').textContent=`Domeniul ${k} din 5`;$('#bT').textContent=DOM[dom].n;$('#bD').textContent=DOM[dom].d;$('#bTip').textContent=DOM[dom].tip;$('#bGo').onclick=()=>present(dom);show('s-brief');return}
-  present(dom);
-}
-function present(dom){
-  const D=DOM[dom],th=eap(S.rs).t,tgt=(S.rs.length<5?th-.6:th)+(rng()-.5)*.4;
-  it={dom,a:D.a,t0:0,sel:null};
-  if(dom==='ver'){const free=VERB.map((v,i)=>i).filter(i=>!S.used.includes(i));const i=free.sort((x,y)=>Math.abs(VERB[x].b-tgt)-Math.abs(VERB[y].b-tgt))[0];S.used.push(i);const v=VERB[i],o=shuffle(v.o);Object.assign(it,{b:v.b,c:1/o.length,lvl:'#'+(i+1),opts:o,ans:o.indexOf(v.o[0]),q:v.q})}
-  else{const L=D.B.map((b,i)=>i).sort((x,y)=>Math.abs(D.B[x]-tgt)-Math.abs(D.B[y]-tgt))[0];Object.assign(it,{b:D.B[L],lvl:L+1});
-    if(dom==='mat')Object.assign(it,genMatrix(L+1),{c:1/8});
-    if(dom==='ser')Object.assign(it,genSeries(L+1),{c:1/6});
-    if(dom==='spa')Object.assign(it,genSpatial(L+1),{c:1/4});
-    if(dom==='wm'){const n=L+3,ds=[];while(ds.length<n){const x=ri(0,9);if(x!==ds.at(-1))ds.push(x)}Object.assign(it,{c:0,ds,entry:''})}}
-  $('#iNo').textContent=`Întrebarea ${S.rs.length+1} din ${NI}`;$('#iDom').textContent=D.n;$('#iC').hidden=true;$('#iS').innerHTML='';$('#iO').innerHTML='';
-  show('s-item');render();
-}
-function render(){
-  const O=$('#iO'),St=$('#iS'),Q=$('#iQ'),dom=it.dom;
-  const optBtns=(cls,html)=>{O.innerHTML=`<div class="opts ${cls}">${it.opts.map((o,i)=>`<button class="opt" data-i="${i}" aria-pressed="false" aria-label="Varianta ${i+1}">${html(o)}</button>`).join('')}</div>`;O.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{it.sel=+b.dataset.i;O.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));askConf()})};
-  if(dom==='mat'){Q.textContent='Ce figură completează celula lipsă?';St.innerHTML=`<svg viewBox="0 0 306 306" role="img" aria-label="Matrice 3 pe 3">${matrixSVG(it,1)}</svg>`;optBtns('',o=>`<svg viewBox="0 0 100 100">${cellSVG(o,it.pool)}</svg>`)}
-  if(dom==='ser'){Q.textContent='Ce număr urmează?';St.innerHTML=`<div style="font:600 clamp(22px,5vw,32px) Archivo;text-align:center;word-spacing:.3em">${it.seq.join(',  ')}, <span style="color:var(--acc)">?</span></div>`;optBtns('num',o=>o)}
-  if(dom==='spa'){Q.textContent='Care variantă este aceeași figură, doar rotită (nu oglindită)?';const box=Math.max(...[it.T,...it.opts].flat().flat())+1;St.innerHTML=`<div style="width:min(60%,200px)">${polySVG(it.T,box)}</div>`;optBtns('sp',o=>polySVG(o,box))}
-  if(dom==='ver'){Q.textContent=it.q;optBtns('txt',esc)}
-  if(dom==='wm'){Q.textContent='Memorează cifrele.';St.innerHTML='<div class="digit" id="dg"></div>';$('#tbar').style.width='100%';
-    it.ds.forEach((d,i)=>{wmTO.push(setTimeout(()=>$('#dg').textContent=d,300+i*1100),setTimeout(()=>$('#dg').textContent='',300+i*1100+850))});
-    wmTO.push(setTimeout(()=>{Q.textContent=`Scrie cele ${it.ds.length} cifre în ordine inversă.`;St.innerHTML=`<div class="entry" id="ent" aria-live="polite">&nbsp;</div>`;
-      O.innerHTML=`<div class="pad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'↺'].map(k=>`<button data-k="${k}" aria-label="${k==='⌫'?'Șterge ultima':k==='↺'?'Șterge tot':k}">${k}</button>`).join('')}</div>`;
-      O.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='⌫')it.entry=it.entry.slice(0,-1);else if(k==='↺')it.entry='';else if(it.entry.length<it.ds.length)it.entry+=k;$('#ent').innerHTML=it.entry?it.entry:'&nbsp;';it.entry.length===it.ds.length?askConf():$('#iC').hidden=true});
-      it.t0=performance.now();startT(DOM.wm.t,timeout)},300+it.ds.length*1100+200));
-    return}
-  it.t0=performance.now();startT(DOM[dom].t,timeout);
+function present(x,label){
+  it=x;$('#iNo').textContent=label;$('#iDom').textContent=DOM[x.dom].n;$('#iC').hidden=true;$('#iF').innerHTML='';$('#iS').innerHTML='';$('#iO').innerHTML='';
+  $('#tbw').style.visibility=mode==='test'?'visible':'hidden';show('s-item');
+  const O=$('#iO'),St=$('#iS'),Q=$('#iQ');
+  const timed=()=>{it.t0=performance.now();if(mode==='test')startT(DOM[x.dom].t,timeout)};
+  if(x.dom!=='wm'){Q.textContent=qText(x);St.innerHTML=stimHTML(x);O.innerHTML=optsHTML(x,false);
+    O.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{x.sel=+b.dataset.i;O.querySelectorAll('.opt').forEach(y=>y.setAttribute('aria-pressed',y===b));askConf()});timed();return}
+  Q.textContent='Memorează cifrele.';St.innerHTML='<div class="digit" id="dg" aria-live="polite"></div>';$('#tbar').style.width='100%';
+  x.ds.forEach((d,i)=>{wmTO.push(setTimeout(()=>$('#dg').textContent=d,300+i*1100),setTimeout(()=>$('#dg').textContent='',300+i*1100+850))});
+  wmTO.push(setTimeout(()=>{Q.textContent=qText(x);St.innerHTML=`<div class="entry" id="ent" aria-live="polite">&nbsp;</div>`;
+    O.innerHTML=`<div class="pad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'↺'].map(k=>`<button data-k="${k}" aria-label="${k==='⌫'?'Șterge ultima':k==='↺'?'Șterge tot':k}">${k}</button>`).join('')}</div>`;
+    O.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='⌫')x.entry=x.entry.slice(0,-1);else if(k==='↺')x.entry='';else if(x.entry.length<x.ds.length)x.entry+=k;$('#ent').innerHTML=x.entry||'&nbsp;';x.entry.length===x.ds.length?askConf():$('#iC').hidden=true});
+    timed()},300+x.ds.length*1100+200));
 }
 function askConf(){const c=$('#iC');if(c.hidden){c.hidden=false;c.scrollIntoView({behavior:'smooth',block:'nearest'})}}
 $('#cBtns').innerHTML=CONF.map(([v,l])=>`<button data-v="${v}"><b>${v}%</b>${l}</button>`).join('');
-$('#cBtns').querySelectorAll('button').forEach(b=>b.onclick=()=>submit(+b.dataset.v));
-function submit(conf){stopT();const ok=it.dom==='wm'?it.entry===it.ds.slice().reverse().join(''):it.sel===it.ans;S.rs.push({dom:it.dom,a:it.a,b:it.b,c:it.c,lvl:it.lvl,ok,conf,rt:Math.round((performance.now()-it.t0)/100)/10});nextItem()}
-function timeout(){S.rs.push({dom:it.dom,a:it.a,b:it.b,c:it.c,lvl:it.lvl,ok:false,conf:null,rt:DOM[it.dom].t,to:true});nextItem()}
+$('#cBtns').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(it.done)return;mode==='test'?submit(+b.dataset.v):pAnswer(+b.dataset.v)});
+$('#quit').onclick=()=>{stopT();location.hash=mode==='prac'?'#antrenament':'#acasa';route()};
 
-/* ---------- Rezultate ---------- */
-function results(){
-  const rs=S.rs,{t,se}=eap(rs),IQ=iq(t),lo=iq(t-1.645*se),hi=iq(t+1.645*se),pc=Phi(t)*100,nOk=rs.filter(r=>r.ok).length;
-  const cr=rs.filter(r=>r.conf!=null),acc=cr.length?cr.filter(r=>r.ok).length/cr.length:0,mc=cr.length?cr.reduce((a,r)=>a+r.conf,0)/cr.length/100:0;
-  const bias=mc-acc,brier=cr.length?cr.reduce((a,r)=>a+(r.conf/100-(r.ok?1:0))**2,0)/cr.length:null;
-  const C=cr.filter(r=>r.ok),W=cr.filter(r=>!r.ok);let au=null;
-  if(C.length&&W.length){let s=0;for(const x of C)for(const y of W)s+=x.conf>y.conf?1:x.conf===y.conf?.5:0;au=s/(C.length*W.length)}
-  const gErr=S.post-nOk,sens=au==null?.5:Math.max(0,(au-.5)*2),cal=Math.max(0,1-Math.abs(bias)*2.5),glob=Math.max(0,1-Math.abs(gErr)/6);
-  const MI=Math.round(100*(.45*sens+.35*cal+.2*glob));
-  $('#rDate').textContent=new Date().toLocaleDateString('ro-RO',{day:'numeric',month:'long',year:'numeric'});
-  $('#rIQ').textContent=IQ;
-  $('#rCI').innerHTML=`Interval de încredere 90%: <b>${lo}–${hi}</b>. Peste aproximativ <b>${pc<1?'<1':pc>99?'>99':Math.round(pc)}%</b> din populație, dacă estimarea e corectă.`;
-  const pct=v=>Math.round(v*100)+'%';
-  $('#rCards').innerHTML=[
-    [`${nOk}/${NI}`,'răspunsuri corecte',`Ai estimat ${S.post}. ${gErr===0?'Exact.':gErr>0?`Cu ${gErr} prea multe.`:`Cu ${-gErr} prea puține.`}`],
-    [MI,'indice metacognitiv','0–100, experimental. Peste 60 e bine.'],
-    [au==null?'—':pct(au),'sensibilitate metacognitivă',au==null?'Ai nevoie de răspunsuri și corecte, și greșite.':'50% = încrederea nu te ajută; 100% = perfect.'],
-    [(bias>0?'+':'')+Math.round(bias*100)+' pp','calibrare',Math.abs(bias)<.1?'Bine calibrat.':bias>0?'Supraîncredere.':'Subîncredere.'],
-    [`${S.pre} → ${IQ}`,'IQ estimat de tine → rezultat',Math.abs(S.pre-IQ)<=10?'Te cunoști bine.':S.pre>IQ?'Te-ai supraestimat.':'Te-ai subestimat.']
-  ].map(([v,l,d])=>`<div class="card"><b>${esc(v)}</b>${l}<div class="sm mut">${d}</div></div>`).join('');
-  const hiI=IQ>=110,hiM=MI>=60;
-  const [an,ad]=hiI&&hiM?['Strateg lucid','Rezolvi bine și știi când rezolvi bine. Combinația asta e rară: îți permite să te oprești la timp pe problemele grele și să verifici exact unde trebuie.']
-   :hiI&&bias<-.1?['Talent prudent','Raționezi peste medie, dar îți acorzi mai puțin credit decât meriți. Pariază mai des pe primul tău raționament verificat.']
-   :hiI?['Intuitiv rapid','Raționezi peste medie, dar încrederea ta nu urmărește încă bine când greșești. Antrenează-te să-ți spui de ce ești sigur înainte să răspunzi.']
-   :hiM?['Realist lucid','Știi foarte bine unde ești. Asta e cel mai bun punct de plecare pentru progres: cine își vede corect erorile le corectează cel mai repede.']
-   :bias>.1?['Optimist curajos','Încrederea ta o ia înaintea rezultatelor. E cel mai frecvent tipar (efectul Dunning-Kruger). Încearcă să verifici o dată fiecare răspuns de care ești „sigur”.']
-   :['Explorator','Rezultatul arată un punct de pornire. Matricile și seriile se antrenează bine cu practică ghidată, iar calibrarea se îmbunătățește repede cu feedback.'];
-  $('#rArch').textContent=an;$('#rArchD').textContent=ad;
-  $('#rDom').innerHTML=ORDER.map(d=>{const sub=rs.filter(r=>r.dom===d),e=eap(sub),v=iq(e.t),w=Math.max(2,Math.min(100,(v-55)/90*100));return`<div class="bar"><span>${DOM[d].n}</span><div class="trk"><i style="width:${w}%"></i><s></s></div><span>${v}</span></div>`}).join('');
-  const bins=CONF.map(([v])=>{const b=cr.filter(r=>r.conf===v);return{v,n:b.length,a:b.length?b.filter(r=>r.ok).length/b.length:null}});
-  const svg=$('#rCal');const draw=()=>{const Wd=svg.clientWidth,H=svg.clientHeight,m={l:44,r:16,t:14,b:38},X=v=>m.l+(v-0)/100*(Wd-m.l-m.r),Y=v=>H-m.b-v*(H-m.t-m.b),sm=Wd<520;
+/* ---------- Test ---------- */
+function nextItem(){
+  if(S.rs.length>=NI){show('s-post');return}
+  const dom=ORDER[S.rs.length%5];
+  if(!S.seen[dom]){S.seen[dom]=1;$('#bStep').textContent=`Domeniul ${ORDER.indexOf(dom)+1} din 5`;$('#bT').textContent=DOM[dom].n;$('#bD').textContent=DOM[dom].d;$('#bTip').textContent=DOM[dom].tip;$('#bGo').onclick=()=>testItem(dom);show('s-brief');return}
+  testItem(dom);
+}
+function testItem(dom){
+  const th=eap(S.rs).t,tgt=(S.rs.length<5?th-.6:th)+(rng()-.5)*.4;
+  const Bs=dom==='ver'?VB:DOM[dom].B,L=Bs.map((b,i)=>i).sort((p,q)=>Math.abs(Bs[p]-tgt)-Math.abs(Bs[q]-tgt))[0]+1;
+  present(makeItem(dom,L,S.used),`Întrebarea ${S.rs.length+1} din ${NI}`);
+}
+function rec(x,ok,conf,to){const{dom,a,b,c,lvl}=x,snap={...x};delete snap.t0;return{dom,a,b,c,lvl,ok,conf,to:!!to,rt:to?DOM[dom].t:Math.round((performance.now()-x.t0)/100)/10,it:snap}}
+function submit(conf){stopT();it.done=1;S.rs.push(rec(it,isOk(it),conf));nextItem()}
+function timeout(){it.done=1;S.rs.push(rec(it,false,null,true));nextItem()}
+
+/* ---------- Analiză și rezultate ---------- */
+function meta(cr){const acc=cr.length?cr.filter(r=>r.ok).length/cr.length:0,mc=cr.length?cr.reduce((a,r)=>a+r.conf,0)/cr.length/100:0;
+  const C=cr.filter(r=>r.ok),W=cr.filter(r=>!r.ok);let au=null;if(C.length&&W.length){let s=0;for(const x of C)for(const y of W)s+=x.conf>y.conf?1:x.conf===y.conf?.5:0;au=s/(C.length*W.length)}
+  return{acc,mc,bias:mc-acc,au,brier:cr.length?cr.reduce((a,r)=>a+(r.conf/100-(r.ok?1:0))**2,0)/cr.length:null}}
+function calChart(svg,cr){
+  const bins=CONF.map(([v])=>{const b=cr.filter(r=>r.conf===v);return{v,n:b.length,a:b.length?b.filter(r=>r.ok).length/b.length:0}});
+  const draw=()=>{const Wd=svg.clientWidth,H=svg.clientHeight;if(!Wd)return;const m={l:44,r:16,t:14,b:38},X=v=>m.l+v/100*(Wd-m.l-m.r),Y=v=>H-m.b-v*(H-m.t-m.b);
     let s='';for(const v of[0,.25,.5,.75,1])s+=`<line class="ax" x1="${m.l}" x2="${Wd-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v*100}%</text>`;
     for(const[v]of CONF)s+=`<text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle">${v}%</text>`;
-    s+=`<text x="${(m.l+Wd-m.r)/2}" y="${H-4}" text-anchor="middle">${sm?'încredere':'încrederea declarată'}</text><line class="dg" x1="${X(0)}" y1="${Y(0)}" x2="${X(100)}" y2="${Y(1)}"/>`;
+    s+=`<text x="${(m.l+Wd-m.r)/2}" y="${H-4}" text-anchor="middle">${Wd<520?'încredere':'încrederea declarată'}</text><line class="dg" x1="${X(0)}" y1="${Y(0)}" x2="${X(100)}" y2="${Y(1)}"/>`;
     const pts=bins.filter(b=>b.n);s+=`<polyline class="pl" points="${pts.map(b=>X(b.v)+','+Y(b.a)).join(' ')}"/>`;
-    s+=pts.map(b=>`<circle class="pt" cx="${X(b.v)}" cy="${Y(b.a)}" r="${4+Math.sqrt(b.n)*2.5}"><title>${b.n} răspunsuri, ${Math.round(b.a*100)}% corecte</title></circle>`).join('');svg.innerHTML=s};
-  if(S.ro)S.ro.disconnect();S.ro=new ResizeObserver(draw);S.ro.observe(svg);
-  $('#rMeta').innerHTML=`<p class="sm">Încredere medie <b>${pct(mc)}</b>, acuratețe <b>${pct(acc)}</b>, scor Brier <b>${brier==null?'—':brier.toFixed(3)}</b> (0 = perfect; 0,25 = cât ar obține cineva care spune mereu 50%). ${rs.some(r=>r.to)?`Itemi expirați: ${rs.filter(r=>r.to).length} (nu intră în calcul la metacogniție).`:''}</p>`;
-  $('#rTab').innerHTML=`<thead><tr><th>#</th><th>Domeniu</th><th>Nivel</th><th>Rezultat</th><th class="n">Încredere</th><th class="n">Timp</th></tr></thead><tbody>${rs.map((r,i)=>`<tr><td>${i+1}</td><td>${DOM[r.dom].n}</td><td>${r.lvl}</td><td class="${r.ok?'ok':'bad'}">${r.ok?'corect':r.to?'timp expirat':'greșit'}</td><td class="n">${r.conf==null?'—':r.conf+'%'}</td><td class="n">${r.rt}s</td></tr>`).join('')}</tbody>`;
-  S.text=`Testul IQ și metacogniție: IQ estimat ${IQ} (interval 90%: ${lo}–${hi}), indice metacognitiv ${MI}/100, profil „${an}”. Tu cât de bine știi când ai dreptate?`;
-  try{const h=JSON.parse(localStorage.getItem('iqmeta.v1')||'[]');h.push({d:Date.now(),iq:IQ,lo,hi,mi:MI,pre:S.pre,ok:nOk});localStorage.setItem('iqmeta.v1',JSON.stringify(h.slice(-20)))}catch(e){}
+    s+=pts.map(b=>`<circle class="pt" cx="${X(b.v)}" cy="${Y(b.a)}" r="${Math.min(14,4+Math.sqrt(b.n)*2.5)}"><title>${b.n} răspunsuri, ${Math.round(b.a*100)}% corecte</title></circle>`).join('');svg.innerHTML=s};
+  if(svg._ro)svg._ro.disconnect();svg._ro=new ResizeObserver(draw);svg._ro.observe(svg);
+}
+function metaAdvice(m){const out=[];
+  if(m.bias>.1)out.push(['Coboară-ți încrederea acolo unde nu ai verificat',`Ai spus în medie ${pct(m.mc)}, dar ai avut dreptate în ${pct(m.acc)} din cazuri. Înainte să alegi „Sigur”, întreabă-te: pot explica de ce e corect? Am exclus celelalte variante? Dacă nu, alege cel mult 60%.`]);
+  else if(m.bias<-.1)out.push(['Ai mai multă dreptate decât crezi',`Ai spus în medie ${pct(m.mc)}, dar ai avut dreptate în ${pct(m.acc)} din cazuri. Subîncrederea te costă timp și te face să-ți schimbi răspunsuri bune. Când ai o regulă care explică tot, ai voie să spui 80–100%.`]);
+  if(m.au!=null&&m.au<.7)out.push(['Învață să-ți simți greșelile',`Încrederea ta separă răspunsurile corecte de cele greșite doar în ${pct(m.au)} din cazuri (50% înseamnă întâmplare). Semnalele de alarmă de urmărit: ai ales repede, n-ai verificat pe tot șirul sau pe toată grila, ai ezitat între două variante. Când apare unul dintre ele, scade încrederea.`]);
+  if(!out.length)out.push(['Păstrează-ți calibrarea','Încrederea ta urmărește bine realitatea. Asta e rar și valoros: folosește-o ca să decizi unde merită să mai verifici și unde poți merge mai departe.']);
+  return out}
+function results(R){
+  CUR=R;
+  const rs=R.rs,{t,se}=eap(rs),IQ=iq(t),lo=iq(t-1.645*se),hi=iq(t+1.645*se),pc=Phi(t)*100,nOk=rs.filter(r=>r.ok).length;
+  const cr=rs.filter(r=>r.conf!=null),m=meta(cr),gErr=R.post-nOk;
+  const kc=.35*Math.max(0,1-Math.abs(m.bias)*2.5)+.2*Math.max(0,1-Math.abs(gErr)/6),MI=Math.round(100*(m.au==null?kc/.55:.45*Math.max(0,(m.au-.5)*2)+kc));
+  $('#rDate').textContent=new Date(R.date).toLocaleDateString('ro-RO',{day:'numeric',month:'long',year:'numeric'});
+  $('#rIQ').textContent=IQ;
+  $('#rCI').innerHTML=`Interval de încredere 90%: <b>${lo}–${hi}</b>. Peste aproximativ <b>${pc<1?'<1':pc>99?'>99':Math.round(pc)}%</b> din populație, dacă estimarea e corectă.`;
+  $('#rCards').innerHTML=[
+    [`${nOk}/${NI}`,'răspunsuri corecte',`Ai estimat ${R.post}. ${gErr===0?'Exact.':gErr>0?`Cu ${gErr} prea multe.`:`Cu ${-gErr} prea puține.`}`],
+    [MI,'indice metacognitiv','0–100, experimental. Peste 60 e bine.'],
+    [m.au==null?'—':pct(m.au),'sensibilitate metacognitivă',m.au==null?'Ai nevoie de răspunsuri și corecte, și greșite.':'50% = încrederea nu te ajută; 100% = perfect.'],
+    [(m.bias>0?'+':'')+Math.round(m.bias*100)+' pp','calibrare',Math.abs(m.bias)<.1?'Bine calibrat.':m.bias>0?'Supraîncredere.':'Subîncredere.'],
+    [`${R.pre} → ${IQ}`,'IQ estimat de tine → rezultat',Math.abs(R.pre-IQ)<=10?'Te cunoști bine.':R.pre>IQ?'Te-ai supraestimat.':'Te-ai subestimat.']
+  ].map(([v,l,d])=>`<div class="card"><b>${esc(v)}</b>${l}<div class="sm mut">${d}</div></div>`).join('');
+  const hiI=IQ>=110,hiM=MI>=60;
+  const[an,ad]=hiI&&hiM?['Strateg lucid','Rezolvi bine și știi când rezolvi bine. Combinația asta e rară: îți permite să te oprești la timp pe problemele grele și să verifici exact unde trebuie.']
+   :hiI&&m.bias<-.1?['Talent prudent','Raționezi peste medie, dar îți acorzi mai puțin credit decât meriți. Pariază mai des pe primul tău raționament verificat.']
+   :hiI?['Intuitiv rapid','Raționezi peste medie, dar încrederea ta nu urmărește încă bine când greșești. Antrenează-te să-ți spui de ce ești sigur înainte să răspunzi.']
+   :hiM?['Realist lucid','Știi foarte bine unde ești. E cel mai bun punct de plecare pentru progres: cine își vede corect erorile le corectează cel mai repede.']
+   :m.bias>.1?['Optimist curajos','Încrederea ta o ia înaintea rezultatelor. E cel mai frecvent tipar (efectul Dunning-Kruger) și se corectează repede cu feedback.']
+   :['Explorator','Rezultatul arată un punct de pornire. Matricile și seriile se îmbunătățesc bine cu practică ghidată, iar calibrarea se îmbunătățește repede cu feedback.'];
+  $('#rArch').textContent=an;$('#rArchD').textContent=ad;
+  const dsc=ORDER.map(d=>({d,v:iq(eap(rs.filter(r=>r.dom===d)).t)})),srt=dsc.slice().sort((p,q)=>p.v-q.v);
+  $('#rDom').innerHTML=dsc.map(({d,v})=>`<div class="bar"><span>${DOM[d].n}</span><div class="trk"><i style="width:${Math.max(2,Math.min(100,(v-55)/90*100))}%"></i><s></s></div><span>${v}</span></div>`).join('');
+  const steps=[];
+  for(const[j,{d,v}]of srt.slice(0,2).entries())steps.push([`${DOM[d].n}: ${v>=srt.at(-1).v-5?'consolidează':j?'următorul pas':'aici ai cel mai mult de câștigat'}`,`<ul>${DOM[d].adv.map(a=>`<li>${a}</li>`).join('')}</ul><a class="btn sm" href="#antrenament" data-pd="${d}">Antrenează ${DOM[d].n.toLowerCase()}</a>`]);
+  for(const[h,p]of metaAdvice(m))steps.push([h,`<p>${p}</p><a class="btn sm ghost" href="#antrenament" data-pd="mix">Antrenament de calibrare</a>`]);
+  steps.push([`Punctul tău forte: ${DOM[srt.at(-1).d].n.toLowerCase()}`,`<p>Folosește-l conștient: când o problemă se poate „traduce” în ${srt.at(-1).d==='ver'?'cuvinte și reguli logice':srt.at(-1).d==='ser'?'numere și relații':srt.at(-1).d==='wm'?'pași ținuți în minte':'imagini și forme'}, ai un avantaj.</p>`]);
+  steps.push(['Ce crește cu adevărat performanța pe termen lung','<ul><li><b>Învățare complexă:</b> o limbă străină, un instrument, matematică, programare. Fiecare an de educație adaugă în medie câteva puncte IQ (Ritchie și Tucker-Drob, 2018).</li><li><b>Somn de 7–9 ore:</b> după o noapte proastă, memoria de lucru și atenția scad vizibil.</li><li><b>Mișcare aerobă</b> de 3–4 ori pe săptămână: efecte modeste, dar reale, asupra funcțiilor executive.</li><li><b>Citit zilnic</b> texte dense: vocabular și raționament verbal.</li></ul><a class="btn sm ghost" href="#lectii">Citește lecțiile</a>']);
+  $('#rPlan').innerHTML=steps.map(([h,b])=>`<div class="step"><h3>${esc(h)}</h3>${b}</div>`).join('');
+  calChart($('#rCal'),cr);
+  $('#rMeta').innerHTML=`<p class="sm">Încredere medie <b>${pct(m.mc)}</b>, acuratețe <b>${pct(m.acc)}</b>, scor Brier <b>${m.brier==null?'—':m.brier.toFixed(3)}</b> (0 = perfect; 0,25 = cât ar obține cineva care spune mereu 50%).${rs.some(r=>r.to)?` Itemi cu timpul expirat: ${rs.filter(r=>r.to).length} (nu intră în calculul metacogniției).`:''}</p>`;
+  const order=rs.map((r,i)=>i).sort((p,q)=>(rs[p].ok-rs[q].ok)||((rs[q].conf||0)-(rs[p].conf||0)));
+  $('#rRev').innerHTML=order.map(i=>{const r=rs[i],x=r.it;return`<details class="rv"><summary><span>${i+1}. ${DOM[r.dom].n}</span><span class="${r.ok?'ok':'bad'}">${r.ok?'corect':r.to?'timp expirat':'greșit'}</span><span class="mut sm">${r.conf==null?'':'încredere '+r.conf+'%'}</span></summary><div data-i="${i}"></div></details>`}).join('');
+  $('#rRev').querySelectorAll('details').forEach(dt=>dt.ontoggle=()=>{const box=dt.querySelector('div');if(!dt.open||box.innerHTML)return;const r=rs[+box.dataset.i],x=r.it;
+    box.innerHTML=x.dom==='wm'?`<p>Ai scris: <b>${esc(x.entry||'—')}</b></p><div class="ex">${x.ex}</div>`:`${x.dom==='ver'?`<p class="prompt">${esc(x.q)}</p>`:''}<div class="stim">${stimHTML(x)}</div>${optsHTML(x,true)}<div class="ex" style="margin-top:14px">${x.ex}</div>`});
+  R.text=`Testul IQ și metacogniție: IQ estimat ${IQ} (interval 90%: ${lo}–${hi}), indice metacognitiv ${MI}/100, profil „${an}”. Tu cât de bine știi când ai dreptate?`;$('#shMsg').textContent='';
+  R.sum={d:R.date,iq:IQ,lo,hi,mi:MI,pre:R.pre,ok:nOk};
   show('s-res');
 }
 
+/* ---------- Antrenament ---------- */
+let pDom='mix';
+function renderTrain(){
+  $('#pDoms').innerHTML=[['mix','Mixt (calibrare)'],...ORDER.map(d=>[d,DOM[d].n])].map(([d,n])=>`<button data-d="${d}" aria-pressed="${d===pDom}">${n}</button>`).join('');
+  $('#pDoms').querySelectorAll('button').forEach(b=>b.onclick=()=>{pDom=b.dataset.d;renderTrain()});
+  const p=loadP(),st=streak(p.days),tot=Object.values(p.dom).reduce((a,v)=>a+v.n,0);
+  $('#pLast').innerHTML=tot?`<p class="sm mut">Ai exersat ${tot} itemi${st?`, ${st} ${st===1?'zi':'zile'} la rând`:''}. <a href="#progres">Vezi progresul</a></p>`:'';
+}
+function pStart(){const p=loadP();P={dom:pDom,lv:Object.fromEntries(ORDER.map(d=>[d,Math.min(p.dom[d]?.lvl||1,nLv(d))])),run:{},n:0,ok:0,rs:[],used:[]};mode='prac';pNext()}
+function pNext(){const d=P.dom==='mix'?pick(ORDER):P.dom;present(makeItem(d,P.lv[d],P.used),`Antrenament · nivel ${P.lv[d]} din ${nLv(d)}`)}
+function pAnswer(conf){
+  it.done=1;const x=it,ok=isOk(x),d=x.dom;P.n++;if(ok)P.ok++;P.rs.push({ok,conf});
+  const was=P.lv[d];if(ok){P.run[d]=(P.run[d]||0)+1;if(P.run[d]>=2&&was<nLv(d)){P.lv[d]++;P.run[d]=0}}else{P.run[d]=0;if(was>1)P.lv[d]--}
+  const p=loadP(),s=p.dom[d]||{n:0,ok:0,lvl:1,max:1};s.n++;if(ok)s.ok++;s.lvl=P.lv[d];s.max=Math.max(s.max,P.lv[d]);p.dom[d]=s;p.conf.push({c:conf,ok,t:Date.now()});p.conf=p.conf.slice(-300);if(!p.days.includes(today()))p.days.push(today());LS.set(PK,p);
+  if(d!=='wm'){$('#iO').innerHTML=optsHTML(x,true)}else{$('#iO').innerHTML=''}
+  $('#iC').hidden=true;
+  const cm=ok?(conf>=80?'Ai fost sigur și ai avut dreptate. Exact asta înseamnă o încredere bine folosită.':conf<=40?'Ai avut dreptate, deși nu erai sigur. Uită-te la rezolvare: probabil știai mai mult decât credeai.':'Corect, cu încredere moderată.')
+    :(conf>=80?`Ai spus ${conf}% și ai greșit. Acestea sunt cele mai valoroase greșeli: caută în rezolvare momentul în care ai „sărit” peste o verificare.`:conf<=40?'Ai simțit corect că nu ești sigur. Asta e o metacogniție bună, chiar dacă răspunsul a fost greșit.':'Greșit, cu încredere moderată. Citește rezolvarea și metoda.');
+  const lvMsg=P.lv[d]>was?` Urci la nivelul ${P.lv[d]}.`:P.lv[d]<was?` Cobori la nivelul ${P.lv[d]}.`:'';
+  const last=P.rs.slice(-10),mm=meta(last.map(r=>({conf:r.conf,ok:r.ok})));
+  const sumMsg=P.n%5===0?`<p class="sm"><b>Bilanț după ${P.n} itemi:</b> ${P.ok} corecte. Pe ultimii ${last.length}: încredere medie ${pct(mm.mc)}, acuratețe ${pct(mm.acc)}${Math.abs(mm.bias)<.1?': bine calibrat.':mm.bias>0?': ușoară supraîncredere.':': ușoară subîncredere.'}</p>`:'';
+  $('#iF').innerHTML=`<div class="fb ${ok?'good':'no'}"><h3>${ok?'Corect.':'Greșit.'}${lvMsg}</h3><p class="sm">${cm}</p><div class="ex">${x.ex}</div>${sumMsg}<div class="row" style="margin-top:12px"><button class="btn" id="pN">Următorul</button><button class="btn ghost" id="pE">Termină</button></div></div>`;
+  $('#pN').onclick=pNext;$('#pE').onclick=()=>{location.hash='#progres';route()};
+  $('#iF').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------- Lecții ---------- */
+const LESS=[
+['Ce măsoară, de fapt, un test IQ','mix',`<p>Un test IQ măsoară mai multe abilități de raționament, iar scorurile lor tind să meargă împreună. Psihologii numesc acest factor comun <b>g</b> (inteligența generală).</p><ul><li>Scala are media 100 și abaterea standard 15: <b>68%</b> dintre oameni sunt între 85 și 115, aproximativ <b>2%</b> sunt peste 130.</li><li>IQ-ul prezice moderat de bine rezultatele școlare și profesionale, dar nu tot: efortul, cunoștințele, personalitatea și sănătatea contează enorm.</li><li>Orice scor are o eroare. De aceea îți arătăm un <b>interval</b>, nu o cifră „exactă”. Testele care îți promit „IQ 140+” după 20 de întrebări fără interval nu sunt serioase.</li><li>Scorurile medii au crescut în secolul XX cu aproximativ 3 puncte pe deceniu (<b>efectul Flynn</b>), mai ales datorită educației și sănătății. Mediul contează.</li></ul>`],
+['Metacogniția: să știi ce știi','mix',`<p>Metacogniția înseamnă <b>gândirea despre propria gândire</b> (Flavell, 1979). Are două părți (Nelson și Narens, 1990):</p><ul><li><b>Monitorizarea:</b> „Sunt sigur de răspunsul ăsta?”, „Am înțeles textul?”</li><li><b>Controlul:</b> ce faci cu asta: verifici, recitești, ceri ajutor, treci mai departe.</li></ul><p>De ce contează: elevii care își evaluează corect înțelegerea învață mai eficient, pentru că își pun timpul acolo unde au nevoie. În decizii, cine știe când nu știe evită cele mai scumpe greșeli.</p><p>Metacogniția și IQ-ul sunt legate, dar <b>nu sunt același lucru</b>. Doi oameni cu același IQ pot avea metacogniție foarte diferită. Iar metacogniția se poate antrena.</p>`],
+['Calibrarea și efectul Dunning-Kruger','mix',`<p>Ești <b>calibrat</b> dacă, atunci când spui „80% sigur”, ai dreptate de aproximativ 8 ori din 10.</p><ul><li><b>Supraîncrederea</b> e cea mai frecventă. Kruger și Dunning (1999) au arătat că cei cu cele mai slabe rezultate își supraestimează cel mai mult performanța.</li><li><b>Subîncrederea</b> apare des la cei buni: își schimbă răspunsuri corecte și pierd timp.</li><li><b>Cum citești graficul de calibrare:</b> fiecare punct arată cât de des ai avut dreptate la un anumit nivel de încredere. Sub diagonală te supraestimezi, deasupra te subestimezi.</li></ul><p>Vestea bună: calibrarea se îmbunătățește cu <b>feedback</b>. Prognozatorii foarte buni studiați de Philip Tetlock („superforecasters”) își notează probabilitățile și își verifică sistematic rezultatele. Exact asta faci în Antrenament.</p>`],
+['Matrice: metoda proprietăților','mat',`<p>Matricile (ca testele Raven) sunt cel mai bun indicator al raționamentului fluid. Metoda care funcționează:</p><ol><li><b>Descompune.</b> Fiecare figură are proprietăți: formă, număr, umplere, mărime, rotire.</li><li><b>Găsește regula pentru fiecare proprietate, pe rânduri.</b> Sunt trei tipuri: rămâne la fel; crește sau scade cu un pas; aceleași trei variante în fiecare rând, în altă ordine.</li><li><b>Construiește răspunsul în minte</b> înainte să te uiți la variante.</li><li><b>Elimină.</b> Fiecare regulă taie câteva variante.</li></ol><div class="lex" id="lexM"></div>`],
+['Serii numerice: diferențe, rapoarte, intercalări','ser',`<p>Ai o listă fixă de verificări, în ordinea asta:</p><ol><li><b>Diferențele</b> dintre termeni: sunt constante? Cresc constant? Se dublează?</li><li><b>Rapoartele:</b> se înmulțește cu același număr?</li><li><b>Combinații:</b> „×2 + 1”, „×3 − 1”.</li><li><b>Șiruri intercalate:</b> pozițiile impare urmează o regulă, cele pare alta.</li><li><b>Cicluri de operații:</b> +3, ×2, +3, ×2…</li><li><b>Sumă cu termenii anteriori</b> (Fibonacci).</li></ol><p>Exemplu: <b>2, 5, 11, 23, ?</b> Diferențele sunt 3, 6, 12 (se dublează), deci urmează 24 și răspunsul e 47. Aceeași regulă scrisă altfel: fiecare termen e „×2 + 1”.</p>`],
+['Rotație mentală: urmărește un reper','spa',`<p>Shepard și Metzler (1971) au arătat că timpul de răspuns crește cu unghiul de rotație: chiar „rotim” imaginea în minte, pas cu pas.</p><ul><li><b>Nu roti toată figura.</b> Alege un reper unic (un capăt lung, un colț izolat) și urmărește doar reperul.</li><li><b>Testul oglinzii:</b> o figură oglindită nu poate fi rotită în cea originală, la fel ca mâna stângă și cea dreaptă. Verifică de ce parte e reperul față de restul figurii.</li><li>Abilitatea spațială se antrenează bine, cu transfer moderat la sarcini similare: puzzle-uri, jocuri de construcție, desen, orientare pe hartă.</li></ul>`],
+['Capcanele intuiției: Sistemul 1 și Sistemul 2','ver',`<p>Daniel Kahneman descrie două moduri de gândire: <b>Sistemul 1</b> (rapid, automat, intuitiv) și <b>Sistemul 2</b> (lent, efortat, logic).</p><p>Problemele din Testul de reflecție cognitivă (Frederick, 2005), ca „pixul și caietul”, sunt construite ca primul răspuns care îți vine să fie greșit. Nu ai nevoie de mai multă inteligență ca să le rezolvi, ci de <b>un moment de verificare</b>.</p><ul><li>Semnalul de alarmă: o problemă pusă într-un test pare prea ușoară.</li><li>Verificarea rapidă: pune răspunsul înapoi în enunț și vezi dacă se potrivește.</li><li>La silogisme: desenează cercuri și caută un contraexemplu.</li></ul><p>Asta e metacogniție în acțiune: să observi că intuiția ta poate greși exact acum.</p>`],
+['Memoria de lucru: grupează și repetă','wm',`<p>Memoria de lucru e „masa de lucru” a minții: ce ții activ în timp ce gândești. Capacitatea ei e mică, în jur de 4 elemente fără strategii (Cowan, 2001).</p><ul><li><b>Grupare („chunking”):</b> 7-4-9-2-5-1 devine 74-92-51: trei elemente în loc de șase.</li><li><b>Repetiție în gând:</b> spune cifrele ritmic, cât timp apar.</li><li><b>Vizualizare:</b> „scrie-le” pe o tablă imaginară și citește-le invers.</li></ul><p>Onest: exercițiile de memorie de lucru îmbunătățesc aceste exerciții, dar transferul spre inteligența generală e mic (Melby-Lervåg și Hulme, 2013). Strategiile, în schimb, le folosești oriunde.</p>`],
+['Ce funcționează cu adevărat și ce e mit','mix',`<p><b>Funcționează, cu dovezi solide:</b></p><ul><li><b>Educația:</b> fiecare an de școală adaugă în medie câteva puncte IQ (Ritchie și Tucker-Drob, 2018).</li><li><b>Învățarea lucrurilor complexe:</b> limbi străine, muzică, matematică, programare.</li><li><b>Somnul:</b> lipsa lui scade atenția și memoria de lucru imediat.</li><li><b>Mișcarea aerobă:</b> efecte modeste asupra funcțiilor executive.</li><li><b>Antrenamentul de calibrare cu feedback</b> îmbunătățește metacogniția.</li></ul><p><b>Mituri:</b></p><ul><li><b>„Jocurile de brain-training îți cresc IQ-ul.”</b> Îmbunătățesc mai ales jocurile respective (Simons și colab., 2016). În 2016, Lumosity a plătit 2 milioane de dolari în SUA, într-o înțelegere cu autoritatea de protecția consumatorului (FTC), pentru afirmații publicitare nesusținute.</li><li><b>„Folosim doar 10% din creier.”</b> Fals.</li><li><b>„Efectul Mozart.”</b> Efectul inițial a fost mic, temporar și greu de reprodus.</li></ul><p>De aceea, aplicația asta nu-ți promite „+20 de puncte IQ”. Îți promite să înțelegi cum gândești și să înveți strategii reale.</p>`]];
+function renderLessons(){const p=loadP();
+  $('#lList').innerHTML=LESS.map(([t,d,b],i)=>`<details class="lesson" data-i="${i}"><summary>${i+1}. ${t}${p.read.includes(i)?'<span class="done">citită</span>':''}</summary><div class="body">${b}<a class="btn sm" href="#antrenament" data-pd="${d}">Exersează${d==='mix'?' calibrarea':': '+DOM[d].n.toLowerCase()}</a></div></details>`).join('');
+  $('#lList').querySelectorAll('details').forEach(dt=>dt.ontoggle=()=>{if(!dt.open)return;const i=+dt.dataset.i,q=loadP();if(!q.read.includes(i)){q.read.push(i);LS.set(PK,q)}
+    if(i===3&&!$('#lexM').innerHTML){const m=genMatrix(2);$('#lexM').innerHTML=`<p><b>Încearcă:</b> ce figură lipsește?</p><svg viewBox="0 0 306 306">${matrixSVG(m,1)}</svg><details><summary>Vezi rezolvarea</summary><svg viewBox="0 0 306 306">${matrixSVG(m,0)}</svg><div class="ex">${m.ex}</div></details>`}});
+}
+
+/* ---------- Progres ---------- */
+function renderProgress(){
+  const p=loadP(),h=LS.get('iqmeta.v1',[]),last=LS.get('iqmeta.last.v1',null),tot=Object.values(p.dom).reduce((a,v)=>a+v.n,0),okT=Object.values(p.dom).reduce((a,v)=>a+v.ok,0);
+  if(!tot&&!h.length){$('#gBody').innerHTML=`<div class="empty"><p>Încă nu ai date. Fă testul complet sau un antrenament scurt și progresul apare aici.</p><div class="row" style="justify-content:center"><a class="btn" href="#acasa">Fă testul</a><a class="btn ghost" href="#antrenament">Antrenament</a></div></div>`;return}
+  const cr=p.conf.slice(-100).map(r=>({conf:r.c,ok:r.ok})),m=meta(cr),st=streak(p.days);
+  let s=`<div class="cards">
+    <div class="card"><b>${st}</b>${st===1?'zi':'zile'} la rând<div class="sm mut">${p.days.length} ${p.days.length===1?'zi':'zile'} de antrenament în total</div></div>
+    <div class="card"><b>${tot}</b>itemi exersați<div class="sm mut">${tot?pct(okT/tot)+' corecte':''}</div></div>
+    <div class="card"><b>${cr.length?(m.bias>0?'+':'')+Math.round(m.bias*100)+' pp':'—'}</b>calibrare (ultimii ${cr.length})<div class="sm mut">${!cr.length?'':Math.abs(m.bias)<.1?'Bine calibrat.':m.bias>0?'Supraîncredere.':'Subîncredere.'}</div></div>
+    <div class="card"><b>${p.read.length}/${LESS.length}</b>lecții citite<div class="sm mut"><a href="#lectii">Deschide lecțiile</a></div></div></div>`;
+  if(tot)s+=`<section><h2>Pe domenii</h2><p class="mut sm">Bara arată nivelul curent din antrenament; în dreapta, procentul de răspunsuri corecte.</p><div class="bars">${ORDER.map(d=>{const v=p.dom[d];return`<div class="bar"><span>${DOM[d].n}</span><div class="trk"><i style="width:${v?v.lvl/nLv(d)*100:0}%"></i></div><span>${v?pct(v.ok/v.n):'—'}</span></div>`}).join('')}</div></section>`;
+  if(cr.length>=5)s+=`<section><h2>Calibrarea în antrenament</h2><p class="mut sm">Ultimele ${cr.length} răspunsuri. Scopul: punctele cât mai aproape de linia punctată.</p><div class="fig"><svg id="gCal"></svg></div></section>`;
+  if(h.length)s+=`<section><h2>Testele tale</h2><div class="scroll"><table><thead><tr><th>Data</th><th class="n">IQ</th><th class="n">Interval 90%</th><th class="n">Metacogniție</th></tr></thead><tbody>${h.slice().reverse().map(r=>`<tr><td>${new Date(r.d).toLocaleDateString('ro-RO')}</td><td class="n">${r.iq}</td><td class="n">${r.lo}–${r.hi}</td><td class="n">${r.mi}/100</td></tr>`).join('')}</tbody></table></div>${last?'<p style="margin-top:14px"><button class="btn ghost sm" id="gLast">Vezi ultimul raport complet</button></p>':''}<p class="sm mut">La refacere, scorul variază natural cu câteva puncte, iar familiaritatea cu tipul de probleme îl poate crește ușor. Compară intervalele, nu doar cifrele.</p></section>`;
+  $('#gBody').innerHTML=s;
+  if($('#gCal'))calChart($('#gCal'),cr);
+  if($('#gLast'))$('#gLast').onclick=()=>{mode='view';results(LS.get('iqmeta.last.v1',null))};
+}
+
+/* ---------- Navigare ---------- */
+const VIEWS=['acasa','antrenament','lectii','progres'];
+function route(){stopT();const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'acasa';
+  document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(v==='acasa'){const h=LS.get('iqmeta.v1',[]),st=streak(loadP().days);$('#hist').textContent=h.length?`Ultimul tău rezultat: IQ ${h.at(-1).iq}, metacogniție ${h.at(-1).mi}/100.${st?` Serie de antrenament: ${st} ${st===1?'zi':'zile'}.`:''}`:''}
+  if(v==='antrenament')renderTrain();if(v==='lectii')renderLessons();if(v==='progres')renderProgress();
+  show('v-'+v)}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pd]');if(a)pDom=a.dataset.pd});
+
 /* ---------- Pornire ---------- */
-if(location.hash==='#debug')window.__it=()=>it;
+if(location.hash==='#debug'){window.__it=()=>it;history.replaceState(null,'','#acasa')}
 $('#heroM').innerHTML=matrixSVG(genMatrix(3),1);
-try{const h=JSON.parse(localStorage.getItem('iqmeta.v1')||'[]');if(h.length){const l=h.at(-1);$('#hist').textContent=`Ultimul tău rezultat: IQ ${l.iq}, metacogniție ${l.mi}/100`}}catch(e){}
 $('#pre').oninput=e=>$('#preV').textContent=e.target.value;
 $('#post').oninput=e=>$('#postV').textContent=e.target.value;
 $('#go').onclick=()=>show('s-pre');
-$('#go2').onclick=()=>{S={rs:[],seen:{},used:[],pre:+$('#pre').value};nextItem()};
-$('#go3').onclick=()=>{S.post=+$('#post').value;results()};
+$('#go2').onclick=()=>{mode='test';S={rs:[],seen:{},used:[],pre:+$('#pre').value,date:Date.now()};nextItem()};
+$('#go3').onclick=()=>{S.post=+$('#post').value;mode='view';results(S);const h=LS.get('iqmeta.v1',[]);h.push(S.sum);LS.set('iqmeta.v1',h.slice(-30));const{text,sum,...keep}=S;LS.set('iqmeta.last.v1',keep)};
 $('#again').onclick=()=>show('s-pre');
-$('#share').onclick=async()=>{try{await navigator.clipboard.writeText(S.text);$('#shMsg').textContent='Copiat. Lipește-l unde vrei.'}catch(e){$('#shMsg').textContent=S.text}};
+$('#pGo').onclick=pStart;
+$('#share').onclick=async()=>{const txt=CUR?CUR.text:'';try{await navigator.clipboard.writeText(txt);$('#shMsg').textContent='Copiat. Lipește-l unde vrei.'}catch(e){$('#shMsg').textContent=txt}};
+route();
 }
 </script>
 </body>

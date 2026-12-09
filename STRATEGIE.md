@@ -4,6 +4,20 @@
 
 Toate testele IQ de pe Facebook îți dau o cifră. Al nostru îți dă **două**: cât de bine raționezi (IQ estimat) și **cât de bine știi când ai dreptate** (indicele metacognitiv). A doua e nouă pentru public, e greu de copiat și îi face pe oameni să revină.
 
+## 1b. Cercetare de piață (decembrie 2026)
+
+Am făcut o cercetare scurtă pe web, nu un studiu de piață complet. Ce am găsit:
+
+- **Piața de „brain training”:** estimările din rapoartele comerciale variază de aproximativ 10 ori, de la circa 2,4–2,8 miliarde de dolari (Wise Guy Reports, 2025) până la circa 20 de miliarde (Coherent Market Insights, 2026). Concluzia sigură e doar că piața e mare și în creștere; cifrele exacte nu sunt de încredere.
+- **Jucătorii mari** (Lumosity, Elevate) au zeci de milioane de utilizatori și model pe abonament. Lumosity a plătit în 2016 2 milioane de dolari în SUA (înțelegere cu FTC) pentru afirmații că jocurile cresc performanța cognitivă. **Lecția: vindem învățare și autocunoaștere, nu „+20 puncte IQ”.**
+- **Testele IQ online** (MyIQ, IQ Institute, Test IQ Online etc.) au mii de recenzii negative pe Trustpilot cu același tipar: test „de 1 €”, apoi abonament ascuns de 30–50 €. Recenziile sunt nefiltrate, dar tiparul e constant. **Aici e oportunitatea: un produs onest, explicat, fără capcane.**
+- **Știința susține diferențiatorul nostru:** un studiu din 2019 (Carpenter și colab., 102 adulți) arată că antrenamentul cu feedback la încredere îmbunătățește calibrarea, iar efectul s-a transferat la sarcini neexersate. Studiile în clasă (feedback + instruire despre supraîncredere) au rezultate similare, deși nu toate studiile găsesc efectul.
+- **Ce lipsește pe piață:** niciun produs popular nu combină testul IQ cu metacogniția și cu explicații pas cu pas. Concurenții dau o cifră; noi dăm o cifră, un profil, rezolvări și un plan.
+
+**Ce ar trebui verificat înainte de investiții mari:** volumul de căutări în română („test IQ”, „test inteligență”), costul per test terminat într-o campanie de 50–100 €, și disponibilitatea de plată pentru raportul complet (test A/B cu prețuri).
+
+Surse: rapoartele Wise Guy Reports și Coherent Market Insights; paginile Trustpilot ale MyIQ, IQ Institute și Test IQ Online; Carpenter și colab., „Domain-general enhancements of metacognitive ability through adaptive training”, Journal of Experimental Psychology: General, 2019 (PMC6390881).
+
 ## 2. Ce spune știința despre metacogniție
 
 - **Definiție:** „gândirea despre propria gândire”: monitorizarea (*știu că știu?*) și controlul (*ce fac cu asta?*). Termenul vine de la John Flavell (1979). Modelul clasic este Nelson & Narens (1990): nivel obiect și nivel meta.
@@ -80,7 +94,8 @@ Model recomandat: **freemium**, adică testul gratuit și profunzimea plătită.
 
 ## 8. Pașii următori, în ordine
 
-1. ✅ **v1** (acest repo): test adaptiv cu 20 de itemi, 5 domenii, scor metacognitiv, rezultat distribuibil.
+1. ✅ **v1**: test adaptiv cu 20 de itemi, 5 domenii, scor metacognitiv, rezultat distribuibil.
+1. ✅ **v2** (acest repo): mediu de învățare: rezolvări pas cu pas pentru fiecare întrebare, plan personal de dezvoltare, antrenament adaptiv cu feedback imediat la încredere, 9 lecții, pagină de progres cu serie zilnică.
 2. Domeniu propriu + hosting (GitHub Pages sau Netlify, gratuit) + analytics care respectă GDPR (Plausible).
 3. Backend minim (Supabase sau Firebase) pentru colectarea anonimă a răspunsurilor, cu consimțământ.
 4. Plată (Stripe) pentru raportul complet.
