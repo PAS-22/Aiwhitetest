@@ -6,6 +6,8 @@ Toate testele IQ de pe Facebook îți dau o cifră. Al nostru îți dă **două*
 
 ## 1b. Cercetare de piață (decembrie 2026)
 
+O cercetare mai detaliată, cu date Duolingo, MyIQ și despre prețuri, e în [`CERCETARE_PIATA.md`](CERCETARE_PIATA.md). Recomandarea ei principală: un test viral de logică (aplicația de față) plus **o nișă de examen** pe același motor (teoria auto, bacalaureat, admitere), unde oamenii plătesc cel mai sigur.
+
 Am făcut o cercetare scurtă pe web, nu un studiu de piață complet. Ce am găsit:
 
 - **Piața de „brain training”:** estimările din rapoartele comerciale variază de aproximativ 10 ori, de la circa 2,4–2,8 miliarde de dolari (Wise Guy Reports, 2025) până la circa 20 de miliarde (Coherent Market Insights, 2026). Concluzia sigură e doar că piața e mare și în creștere; cifrele exacte nu sunt de încredere.
@@ -122,7 +124,8 @@ Model recomandat: **freemium**, adică testul gratuit și profunzimea plătită.
 
 1. ✅ **v1**: test adaptiv cu 20 de itemi, 5 domenii, scor metacognitiv, rezultat distribuibil.
 1. ✅ **v2**: mediu de învățare: rezolvări pas cu pas pentru fiecare întrebare, plan personal de dezvoltare, antrenament adaptiv cu feedback imediat la încredere, 9 lecții, pagină de progres cu serie zilnică.
-1. ✅ **v3** (acest repo): indicii în trepte, „explică-ți singur”, jurnalul greșelilor, recapitulare spațiată, estimări 90%, provocarea zilei, duel, imagine de distribuit, aplicație instalabilă, raport săptămânal, 11 lecții.
+1. ✅ **v3**: indicii în trepte, „explică-ți singur”, jurnalul greșelilor, recapitulare spațiată, estimări 90%, provocarea zilei, duel, imagine de distribuit, aplicație instalabilă, raport săptămânal, 11 lecții.
+1. ✅ **v3.1** (acest repo): a doua încercare după indiciu, explicație pentru fiecare variantă greșită (din prototipul „Antrenor de logică”), două întrebări noi (procente, unghiul acelor ceasului), publicare pe GitHub Pages.
 2. Domeniu propriu + hosting (GitHub Pages sau Netlify, gratuit) + analytics care respectă GDPR (Plausible).
 3. Backend minim (Supabase sau Firebase) pentru colectarea anonimă a răspunsurilor, cu consimțământ.
 4. Plată (Stripe) pentru raportul complet.

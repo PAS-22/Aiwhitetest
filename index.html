@@ -354,9 +354,11 @@ function genSeries(L){let s=[],t,d,ex='';
   }
   const ans=s.pop(),last=s.at(-1),dl=last-s.at(-2),dfs=s.slice(1).map((v,i)=>v-s[i]);
   const h=[`Calculează diferențele dintre termeni: ${dfs.join(', ')}.`,SHT[L-1],`Regula este: ${SRT[L-1]}.`],wo=shuffle([SRT[L-1],...shuffle(SRT.filter((r,i)=>i!==L-1)).slice(0,3)]);
-  const c=[last+dl,ans+1,ans-1,ans+dl,ans-dl,ans+2,ans-2,ans*2,Math.round(ans/2),ans+10,ans-10].filter((v,i,a)=>v!==ans&&a.indexOf(v)===i);
+  const near='E foarte aproape de răspuns: probabil o greșeală de calcul la ultimul pas. Refă calculul și verifică-l invers.';
+  const cand=[[last+dl,`Ai continuat cu ultima diferență (${dl}), ca și cum ar fi constantă. Dar regula șirului e alta: verifică toate diferențele, nu doar ultima.`],[ans+1,near],[ans-1,near],[ans+dl,'Ai aplicat un pas în plus față de regulă.'],[ans-dl,'Ai scăzut în loc să continui regula.'],[ans+2,near],[ans-2,near],[ans*2,'E dublul răspunsului corect: ai aplicat o înmulțire cu 2 în plus.'],[Math.round(ans/2),'E jumătate din răspunsul corect.'],[ans+10,'Diferă cu 10 de răspuns: verifică zecile la ultimul calcul.'],[ans-10,'Diferă cu 10 de răspuns: verifică zecile la ultimul calcul.']];
+  const WR=new Map();for(const[v,t]of cand)if(v!==ans&&!WR.has(v))WR.set(v,t);const c=[...WR.keys()];
   const ds=[c[0],...shuffle(c.slice(1))].slice(0,5),opts=shuffle([ans,...ds]);
-  return{seq:s,opts,ans:opts.indexOf(ans),h,why:{q:'Ce tip de regulă are șirul?',o:wo,a:wo.indexOf(SRT[L-1])},ex:`<p>${ex}</p><p class="method">Metoda: scrie diferențele dintre termeni. Dacă nu ies simple, încearcă rapoartele. Dacă par haotice, separă pozițiile pare de cele impare sau caută un ciclu de operații.</p>`};
+  return{seq:s,opts,ans:opts.indexOf(ans),wr:opts.map(v=>v===ans?'':WR.get(v)),h,why:{q:'Ce tip de regulă are șirul?',o:wo,a:wo.indexOf(SRT[L-1])},ex:`<p>${ex}</p><p class="method">Metoda: scrie diferențele dintre termeni. Dacă nu ies simple, încearcă rapoartele. Dacă par haotice, separă pozițiile pare de cele impare sau caută un ciclu de operații.</p>`};
 }
 
 /* ---------- Rotație mentală ---------- */
@@ -375,7 +377,8 @@ function genSpatial(L){const n=L+4;let T,g=0;do T=polyo(n);while(cong(T,mir(T))&
   const sh=shuffle(opts);
   const ex=`<p>Varianta corectă e figura ${k===2?'întoarsă cu 180° (cu capul în jos)':'rotită cu 90° (un sfert de tură)'}. Variantele marcate „oglindită” sunt imaginea în oglindă: ca mâna stângă față de dreapta, oricât le-ai roti, nu se suprapun. Varianta „diferită” are un pătrățel mutat.</p><p class="method">Metoda: alege un detaliu unic (un capăt lung, un colț izolat) și verifică de ce parte a figurii se află după rotire. Nu roti toată figura în minte, ci doar acel reper.</p>`;
   const h=['Găsește în figura-model un detaliu unic: un capăt lung sau un colț izolat. Urmărește doar detaliul acela.','Două variante sunt aceeași formă, oglindită. Dacă două variante par „surori”, cel mai probabil ele sunt oglindirile.',`Varianta corectă e rotită cu ${k===2?'180°':'90°'}.`];
-  return{T,opts:sh.map(o=>o[0]),kinds:sh.map(o=>o[1]),ans:sh.findIndex(o=>o[1]==='ok'),ex,h,why:{q:'Cu cât e rotită varianta corectă față de model?',o:['cu 90° (un sfert de tură)','cu 180° (cu capul în jos)','nu e rotită, e oglindită'],a:k===2?1:0}};
+  const SWR={ok:'',mir:'E figura oglindită: oricât ai roti-o, nu se suprapune peste model. Verifică de ce parte a figurii e reperul ales.',alt:'Are un pătrățel mutat față de model. Numără pătrățelele de pe fiecare rând și coloană.'};
+  return{T,opts:sh.map(o=>o[0]),kinds:sh.map(o=>o[1]),wr:sh.map(o=>SWR[o[1]]),ans:sh.findIndex(o=>o[1]==='ok'),ex,h,why:{q:'Cu cât e rotită varianta corectă față de model?',o:['cu 90° (un sfert de tură)','cu 180° (cu capul în jos)','nu e rotită, e oglindită'],a:k===2?1:0}};
 }
 function polySVG(cs,box){const w=Math.max(...cs.map(c=>c[0]))+1,h=Math.max(...cs.map(c=>c[1]))+1,ox=(box-w)/2,oy=(box-h)/2;
   return`<svg viewBox="-0.3 -0.3 ${box+.6} ${box+.6}"><g class="f1">${cs.map(([x,y])=>`<rect x="${x+ox}" y="${y+oy}" width="1" height="1" style="stroke-width:.07"/>`).join('')}</g></svg>`}
@@ -402,7 +405,31 @@ const VERB=[
 {q:'Pe o insulă, cavalerii spun mereu adevărul, iar mincinoșii mint mereu. A spune: „Eu și B suntem amândoi mincinoși.” Ce sunt A și B?',o:['A mincinos, B cavaler','amândoi mincinoși','A cavaler, B mincinos','amândoi cavaleri'],b:1.4,e:'Dacă A ar fi cavaler, ar spune adevărul, deci ar fi mincinos: contradicție. Așadar A minte, iar afirmația lui e falsă: nu sunt amândoi mincinoși. Cum A e mincinos, B e cavaler.'},
 {q:'Fiecare carte are o literă pe o față și un număr pe cealaltă. Regula: „Dacă pe o față e vocală, pe cealaltă e număr par.” Vezi cărțile E, K, 4, 7. Pe care trebuie să le întorci, minim, ca să verifici regula?',o:['E și 7','E și 4','doar E','E, 4 și 7'],b:1.6,e:'Întorci doar cărțile care ar putea încălca regula: E (dacă are impar pe spate) și 7 (dacă are vocală pe spate). Cartea 4 nu poate încălca regula: aceasta nu spune nimic despre ce e în spatele unui număr par. E celebra sarcină Wason; doar o mică parte dintre oameni o rezolvă corect.'}];
 
-const VH=['Ce relație e între pasăre și cuib? Caută aceeași relație pentru albină.','Ce face un ceas cu timpul? Dar un termometru?','Patru dintre cuvinte fac parte din aceeași categorie.','Desenează o linie verticală și așază numele pe rând.','Are moneda memorie?','Citește încă o dată: „toate în afară de 9”.','Dacă mâine lacul e plin, cât din lac era acoperit azi?','Gândește-te la o floare care ține o singură zi.','Dacă pixul ar costa 1 leu, cât ar costa caietul? Și cât ar fi totalul?','Cât îi ia unei singure mașini să facă o piesă?','Poți desena o situație în care premisele sunt adevărate, dar niciun florar nu e pictor?','Din ce e format un arhipelag?','Ce ar trebui să se întâmple ca propoziția să fie falsă?','Află întâi ce zi a fost ieri.','Gândește-te doar la A-urile care sunt și B.','Câți șoareci prinde o singură pisică în 100 de minute?','Rezolvă de la coadă: ce zi urmează după sâmbătă?','Presupune că A spune adevărul. Ce rezultă?','Caută doar cărțile care ar putea încălca regula. Poate cartea 4 s-o încalce?'];
+VERB.push({q:'Un preț crește cu 20%, apoi scade cu 20%. Cum e prețul final față de cel inițial?',o:['cu 4% mai mic','la fel ca la început','cu 20% mai mic','cu 4% mai mare'],b:0.5,e:'Pornim de la 100 lei: +20% dă 120 lei, iar −20% din 120 înseamnă −24 lei, deci 96 lei. Procentele succesive se înmulțesc: 1,2 × 0,8 = 0,96, adică −4%. Sfat: transformă procentele în factori (+20% = ×1,2; −20% = ×0,8) și înmulțește-i.'},
+{q:'Ce unghi fac acele ceasului la ora 3:30?',o:['75°','90°','60°','105°'],b:0.9,e:'Minutarul e la 30 × 6° = 180° față de ora 12. Orarul se mișcă și el, 0,5° pe minut: 3,5 ore × 30° = 105°. Unghiul dintre ace: 180° − 105° = 75°. Formula rapidă: |30 × ore − 5,5 × minute| = |90 − 165| = 75°.'});
+const VW=[
+['Mierea e ce produce albina, nu unde locuiește. Relația din stânga e „animal → locuința lui”.','Floarea e locul de unde albina adună nectar, nu casa ei.','Polenul e hrană și material de lucru, nu locuință.'],
+['Căldura e o formă de energie; termometrul măsoară temperatura, adică cât de cald sau de rece e.','Mercurul e materialul din care sunt făcute unele termometre, nu ce măsoară ele.','Vremea cuprinde mult mai mult (vânt, ploaie, nori); termometrul măsoară doar temperatura.'],
+['E un fruct, ca celelalte. Intrusul e cartoful, o legumă.','E un fruct, ca celelalte. Intrusul e cartoful, o legumă.','E un fruct, ca celelalte. Intrusul e cartoful, o legumă.','E un fruct, ca celelalte. Intrusul e cartoful, o legumă.'],
+['Dana e cea mai înaltă, deci e prima, nu a doua.','Bogdan e al treilea: atât Ana, cât și Dana sunt mai înalte decât el.','Cristi e cel mai scund dintre toți.'],
+['Asta e eroarea jucătorului: „cap” nu devine mai puțin probabil după o serie. Moneda nu are memorie.','O serie lungă nu face moneda „fierbinte”. Fiecare aruncare e independentă.','1/64 e probabilitatea ca toate cele 6 aruncări să iasă cap, calculată înainte de prima. Cinci au avut deja loc.'],
+['Ai scăzut 17 − 9. Dar „toate în afară de 9 mor” înseamnă că exact 9 rămân.','Unele oi au murit, deci nu mai sunt 17.','„În afară de 9” înseamnă că 9 oi nu mor.'],
+['Ai împărțit la 2, ca la o creștere liniară. Dar suprafața se dublează zilnic, deci jumătatea e cu o singură zi înainte de final.','În ziua 46 nuferii acoperă un sfert din lac, nu jumătate.','La o dublare zilnică, jumătatea e mereu cu o zi înainte de final, nu mai devreme.'],
+['Fragil înseamnă ușor de spart. Efemer se referă la durată, nu la rezistență.','„Ușor” nu are legătură cu durata. Efemer înseamnă de scurtă durată.','Etern e chiar opusul: care durează pentru totdeauna.'],
+['Răspunsul intuitiv. Verifică: dacă pixul costă 1 leu, caietul costă 11 lei și totalul e 12, nu 11.','Atunci caietul ar costa 11,50 lei și totalul ar fi 13 lei.','Atunci caietul ar costa 10,10 lei și totalul ar fi 10,20 lei, nu 11.'],
+['Ai crescut timpul odată cu piesele, dar în același ritm au crescut și mașinile.','Ai împărțit numerele între ele fără un motiv. Calculează întâi ritmul unei singure mașini.','Mai multe mașini nu fac o piesă mai repede, ci doar mai multe piese în același timp.'],
+['Poate fi adevărat, dar nu e sigur: pictorii pot fi artiști care nu sunt florari.','Nici asta nu rezultă: e posibil să existe florari care sunt pictori.','Premisele nu spun nimic despre toți pictorii.'],
+['Galaxia e tot un întreg (mult mai mare), nu partea din care e făcută o constelație.','Cerul e locul unde vezi constelația, nu o parte a ei.','Orbita e drumul unui corp ceresc, nu o parte a constelației.'],
+['E prea puternic: ca propoziția să fie falsă, ajunge un singur student care n-a promovat.','Asta se poate întâmpla chiar dacă toți au promovat, deci nu e o negație.','Tot prea puternic: negația cere doar un contraexemplu.'],
+['Ai numărat o zi în minus: ieri e miercuri, azi e joi, poimâine e sâmbătă.','Ai numărat o zi în plus.','Joi e azi, nu poimâine.'],
+['Știm doar despre A-urile care sunt B. Celelalte A pot fi C.','Nu rezultă: e posibil ca niciun A să nu fie C.','Premisele nu spun nimic despre toți C.'],
+['Ai crescut numărul de pisici, dar a crescut și timpul: fiecare pisică prinde mai mulți șoareci.','33 e numărul de șoareci prinși de o singură pisică în 100 de minute, nu numărul de pisici.','Ai înmulțit ambele creșteri. Timpul mai lung compensează numărul mai mare de șoareci.'],
+['Miercuri e azi. Întrebarea cere ziua de ieri.','Ai numărat o zi în plus înapoi.','Joi e mâine.'],
+['Dacă ar fi amândoi mincinoși, afirmația lui A ar fi adevărată, iar un mincinos nu poate spune adevărul.','Un cavaler nu poate spune „sunt mincinos”: ar minți.','Atunci A ar minți spunând că sunt mincinoși, iar un cavaler nu minte.'],
+['Cartea 4 nu poate încălca regula: regula nu spune ce e în spatele unui număr par. Greșeala tipică: cauți confirmări în loc de contraexemple.','Ai uitat cartea 7: dacă are o vocală pe spate, regula e încălcată.','Cartea 4 e în plus: nu poate încălca regula.'],
+['Greșeala clasică: pare că +20% și −20% se anulează, dar a doua schimbare se aplică unei sume mai mari.','Ai luat în calcul doar scăderea. Creșterea de dinainte contează: pornești de la 120, nu de la 100.','Direcția e greșită: 120 × 0,8 = 96, mai puțin decât 100.'],
+['Ai presupus că orarul stă fix pe 3. În 30 de minute el ajunge la jumătatea drumului dintre 3 și 4.','Ai numărat două diviziuni de 30°, dar orarul nu stă pe o cifră.','105° e poziția orarului față de ora 12, nu unghiul dintre ace.']];
+const VH=['Ce relație e între pasăre și cuib? Caută aceeași relație pentru albină.','Ce face un ceas cu timpul? Dar un termometru?','Patru dintre cuvinte fac parte din aceeași categorie.','Desenează o linie verticală și așază numele pe rând.','Are moneda memorie?','Citește încă o dată: „toate în afară de 9”.','Dacă mâine lacul e plin, cât din lac era acoperit azi?','Gândește-te la o floare care ține o singură zi.','Dacă pixul ar costa 1 leu, cât ar costa caietul? Și cât ar fi totalul?','Cât îi ia unei singure mașini să facă o piesă?','Poți desena o situație în care premisele sunt adevărate, dar niciun florar nu e pictor?','Din ce e format un arhipelag?','Ce ar trebui să se întâmple ca propoziția să fie falsă?','Află întâi ce zi a fost ieri.','Gândește-te doar la A-urile care sunt și B.','Câți șoareci prinde o singură pisică în 100 de minute?','Rezolvă de la coadă: ce zi urmează după sâmbătă?','Presupune că A spune adevărul. Ce rezultă?','Caută doar cărțile care ar putea încălca regula. Poate cartea 4 s-o încalce?','Pornește de la un preț concret, de exemplu 100 lei, și fă calculele pe rând.','Orarul nu stă pe loc: unde e el după jumătate de oră?'];
 
 /* ---------- Domenii, IRT ---------- */
 const DOM={
@@ -437,7 +464,7 @@ function makeItem(dom,L,used,vi){
   const D=DOM[dom],x={dom,a:D.a,sel:null,lvl:L};
   if(dom==='ver'){const tgt=VB[L-1]+(rng()-.5)*.4;let free=VERB.map((v,i)=>i).filter(i=>!used.includes(i));if(!free.length){used.length=0;free=VERB.map((v,i)=>i)}
     const i=vi??free.sort((p,q)=>Math.abs(VERB[p].b-tgt)-Math.abs(VERB[q].b-tgt))[0];used.push(i);const v=VERB[i],o=shuffle(v.o);
-    return Object.assign(x,{b:v.b,c:1/o.length,vi:i,lvl:L,opts:o,ans:o.indexOf(v.o[0]),q:v.q,h:[VH[i]],ex:`<p>${esc(v.e)}</p>`})}
+    return Object.assign(x,{b:v.b,c:1/o.length,vi:i,lvl:L,opts:o,ans:o.indexOf(v.o[0]),wr:o.map(t=>{const k=v.o.indexOf(t);return k?VW[i][k-1]:''}),q:v.q,h:[VH[i]],ex:`<p>${esc(v.e)}</p>`})}
   x.b=D.B[L-1];
   if(dom==='mat')return Object.assign(x,genMatrix(L),{c:1/8});
   if(dom==='ser')return Object.assign(x,genSeries(L),{c:1/6});
@@ -459,6 +486,14 @@ function optsHTML(x,reveal){
   return`<div class="opts ${cls}">${x.opts.map((o,i)=>{const c=reveal?(i===x.ans?'right':i===x.sel?'wrong':''):'';
     return`<button class="opt ${c}" data-i="${i}" aria-pressed="${!reveal&&i===x.sel}" aria-label="Varianta ${i+1}${reveal&&i===x.ans?', corectă':''}" ${reveal?'disabled':''}>${inner(o)}${reveal&&x.kinds?`<small>${KN[x.kinds[i]]}</small>`:''}</button>`}).join('')}</div>`;
 }
+const ALT={shape:'altă formă',count:'alt număr de figuri',fill:'altă umplere',size:'altă mărime',rot:'altă rotire'};
+const MV={shape:(i,pl)=>SHN[pl[i]],count:i=>String(i+1),fill:i=>['goală','gri','neagră'][i],size:i=>['mică','medie','mare'][i],rot:i=>ROT[i]+'°'};
+function whyWrong(x,i){
+  if(x.dom==='wm'){const rev=x.ds.slice().reverse().join(''),e=x.entry||'';if(e===x.ds.join(''))return'Ai scris cifrele în ordinea în care au apărut, nu invers.';const bad=[...e].map((c,k)=>c!==rev[k]?k+1:0).filter(Boolean);return bad.length?`Ai greșit ${bad.length===1?'poziția':'pozițiile'} ${bad.join(', ')} din ${rev.length}.`:''}
+  if(i==null||i===x.ans)return'';
+  if(x.dom==='mat'){const a=x.opts[i],b=x.opts[x.ans],d=ATTRS.filter(t=>a[t]!==b[t]);return d.length?`Varianta aleasă are ${d.map(t=>`${ALT[t]} (${MV[t](a[t],x.pool)} în loc de ${MV[t](b[t],x.pool)})`).join(' și ')}.`:''}
+  return x.wr?x.wr[i]||'':''}
+const allWhy=x=>x.dom==='ver'&&x.wr?`<h3 style="margin-top:14px">De ce e corectă sau greșită fiecare variantă</h3><ul>${x.opts.map((o,k)=>`<li><b>${esc(o)}</b>${k===x.ans?' <span class="ok">corect</span>':k===x.sel?' <span class="bad">alegerea ta</span>':''}. ${k===x.ans?'Vezi explicația de mai sus.':esc(x.wr[k])}</li>`).join('')}</ul>`:'';
 const isOk=x=>x.dom==='wm'?x.entry===x.ds.slice().reverse().join(''):x.sel===x.ans;
 
 /* ---------- Ecran de item (test și antrenament) ---------- */
@@ -472,7 +507,7 @@ function present(x,label){
   const O=$('#iO'),St=$('#iS'),Q=$('#iQ');
   const timed=()=>{it.t0=performance.now();if(mode==='test')startT(DOM[x.dom].t,timeout)};
   if(x.dom!=='wm'){Q.textContent=qText(x);St.innerHTML=stimHTML(x);O.innerHTML=optsHTML(x,false);
-    O.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{x.sel=+b.dataset.i;O.querySelectorAll('.opt').forEach(y=>y.setAttribute('aria-pressed',y===b));askConf()});
+    bindOpts(x);
     if(mode==='prac'&&!P.noHint&&x.h){x.hu=0;$('#iH').innerHTML='<div class="hbox"><ol id="hl"></ol><button class="btn ghost sm" id="hBtn">Vreau un indiciu</button></div>';
       $('#hBtn').onclick=()=>{if(x.done)return;$('#hl').insertAdjacentHTML('beforeend',`<li><b>Indiciul ${x.hu+1}.</b> ${esc(x.h[x.hu])}</li>`);x.hu++;if(x.hu>=x.h.length)$('#hBtn').remove();else $('#hBtn').textContent=`Încă un indiciu (${x.hu} din ${x.h.length})`}}
     timed();return}
@@ -483,6 +518,7 @@ function present(x,label){
     O.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='⌫')x.entry=x.entry.slice(0,-1);else if(k==='↺')x.entry='';else if(x.entry.length<x.ds.length)x.entry+=k;$('#ent').innerHTML=x.entry||'&nbsp;';x.entry.length===x.ds.length?askConf():$('#iC').hidden=true});
     timed()},300+x.ds.length*1100+200));
 }
+function bindOpts(x){const O=$('#iO');O.querySelectorAll('.opt:not(:disabled)').forEach(b=>b.onclick=()=>{if(x.done)return;x.sel=+b.dataset.i;O.querySelectorAll('.opt').forEach(y=>y.setAttribute('aria-pressed',y===b));askConf()})}
 function askConf(){const c=$('#iC');if(c.hidden){c.hidden=false;c.scrollIntoView({behavior:'smooth',block:'nearest'})}}
 $('#cBtns').innerHTML=CONF.map(([v,l])=>`<button data-v="${v}"><b>${v}%</b>${l}</button>`).join('');
 $('#cBtns').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(it.done)return;mode==='test'?submit(+b.dataset.v):pAnswer(+b.dataset.v)});
@@ -560,7 +596,8 @@ function results(R){
   const order=rs.map((r,i)=>i).sort((p,q)=>(rs[p].ok-rs[q].ok)||((rs[q].conf||0)-(rs[p].conf||0)));
   $('#rRev').innerHTML=order.map(i=>{const r=rs[i],x=r.it;return`<details class="rv"><summary><span>${i+1}. ${DOM[r.dom].n}</span><span class="${r.ok?'ok':'bad'}">${r.ok?'corect':r.to?'timp expirat':'greșit'}</span><span class="mut sm">${r.conf==null?'':'încredere '+r.conf+'%'}</span></summary><div data-i="${i}"></div></details>`}).join('');
   $('#rRev').querySelectorAll('details').forEach(dt=>dt.ontoggle=()=>{const box=dt.querySelector('div');if(!dt.open||box.innerHTML)return;const r=rs[+box.dataset.i],x=r.it;
-    box.innerHTML=x.dom==='wm'?`<p>Ai scris: <b>${esc(x.entry||'—')}</b></p><div class="ex">${x.ex}</div>`:`${x.dom==='ver'?`<p class="prompt">${esc(x.q)}</p>`:''}<div class="stim">${stimHTML(x)}</div>${optsHTML(x,true)}<div class="ex" style="margin-top:14px">${x.ex}</div>`});
+    const ww=!r.ok&&!r.to?whyWrong(x,x.sel):'';
+    box.innerHTML=x.dom==='wm'?`<p>Ai scris: <b>${esc(x.entry||'—')}</b></p>${ww?`<p><b>${esc(ww)}</b></p>`:''}<div class="ex">${x.ex}</div>`:`${x.dom==='ver'?`<p class="prompt">${esc(x.q)}</p>`:''}<div class="stim">${stimHTML(x)}</div>${optsHTML(x,true)}${ww?`<p style="margin-top:14px"><b>De ce nu e varianta ta:</b> ${esc(ww)}</p>`:''}<div class="ex" style="margin-top:14px">${x.ex}</div>${allWhy(x)}`});
   R.text=`Testul IQ și metacogniție: IQ estimat ${IQ} (interval 90%: ${lo}–${hi}), indice metacognitiv ${MI}/100, profil „${an}”. Tu cât de bine știi când ai dreptate?`;$('#shMsg').textContent='';
   R.sum={d:R.date,iq:IQ,lo,hi,mi:MI,pre:R.pre,ok:nOk};
   show('s-res');
@@ -606,20 +643,26 @@ function pNext(){
   if(P.queue){if(P.qi>=P.queue.length)return pSummary();const[d,L]=P.queue[P.qi],x=withSeed(hsh(P.code+':'+P.qi),()=>makeItem(d,L,P.used));P.qi++;present(x,`${P.title} · ${P.qi} din ${P.queue.length}`);return}
   if(P.dom==='rec'){const due=dueList(loadP()).filter(e=>!P.done.includes(e.k));if(!due.length)return pSummary();const e=due[0];P.done.push(e.k);const x=makeItem(e.d,e.l,P.used,e.vi??undefined);x.srsK=e.k;present(x,`Recapitulare · ${due.length} ${due.length===1?'rămasă':'rămase'}`);return}
   const d=P.dom==='mix'?pick(ORDER):P.dom;present(makeItem(d,P.lv[d],P.used),`Antrenament · nivel ${P.lv[d]} din ${nLv(d)}`)}
-function pAnswer(conf){it.done=1;it.conf=conf;$('#iC').hidden=true;$('#iH').innerHTML='';
+function pAnswer(conf){it.done=1;it.conf=conf;$('#iC').hidden=true;
+  if(!isOk(it)&&!it.first&&!P.queue&&it.dom!=='wm'){const x=it;x.first={sel:x.sel,conf};x.hu=x.h?Math.max(x.hu||0,1):0;const bad=x.sel;x.sel=null;x.done=0;
+    $('#iO').innerHTML=optsHTML(x,false);const bb=$(`#iO .opt[data-i="${bad}"]`);bb.classList.add('wrong');bb.disabled=true;bindOpts(x);$('#iH').innerHTML='';
+    const hint=x.h?x.h[Math.min((x.hu||1)-1,x.h.length-1)]:'';
+    $('#iF').innerHTML=`<div class="fb no"><h3>Nu chiar. Mai ai o încercare.</h3>${whyWrong(x,bad)?`<p>${esc(whyWrong(x,bad))}</p>`:''}${hint?`<div class="hbox"><ol><li><b>Indiciu.</b> ${esc(hint)}</li></ol></div>`:''}<p class="sm mut">Alege din nou și spune iar cât de sigur ești. Un răspuns corect la a doua încercare contează, dar nivelul nu crește.</p></div>`;
+    $('#iF').scrollIntoView({behavior:'smooth',block:'nearest'});return}
+  $('#iH').innerHTML='';
   if(it.why){const w=it.why;$('#iF').innerHTML=`<div class="fb"><h3>Înainte de rezolvare: ${esc(w.q)}</h3><p class="sm mut">Explică-ți singur răspunsul. Așa se vede dacă ai înțeles regula sau doar ai nimerit.</p><div class="opts txt">${w.o.map((o,i)=>`<button class="opt" data-w="${i}">${esc(o)}</button>`).join('')}</div></div>`;
     $('#iF').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{it.wsel=+b.dataset.w;pFeedback()});$('#iF').scrollIntoView({behavior:'smooth',block:'nearest'});return}
   pFeedback()}
 function pFeedback(){
-  const x=it,conf=x.conf,ok=isOk(x),d=x.dom,hu=x.hu||0,wok=x.why?x.wsel===x.why.a:null;P.n++;if(ok)P.ok++;P.rs.push({ok,conf});
+  const x=it,conf=x.conf,ok=isOk(x),d=x.dom,hu=(x.hu||0)+(x.first&&!x.h?1:0),wok=x.why?x.wsel===x.why.a:null,firstOk=ok&&!x.first;P.n++;if(ok)P.ok++;if(x.first)P.rs.push({ok:false,conf:x.first.conf});P.rs.push({ok,conf});
   const was=P.lv[d];
   if(!P.queue&&P.dom!=='rec'){if(ok&&!hu){P.run[d]=(P.run[d]||0)+1;if(P.run[d]>=2&&was<nLv(d)){P.lv[d]++;P.run[d]=0}}else if(!ok){P.run[d]=0;if(was>1)P.lv[d]--}}
   const p=loadP(),s=p.dom[d]||{n:0,ok:0,lvl:1,max:1};s.n++;if(ok)s.ok++;if(!P.queue&&P.dom!=='rec'){s.lvl=P.lv[d];s.max=Math.max(s.max,P.lv[d])}p.dom[d]=s;
-  p.conf.push({c:conf,ok,t:Date.now()});p.conf=p.conf.slice(-300);if(!p.days.includes(today()))p.days.push(today());
+  if(x.first)p.conf.push({c:x.first.conf,ok:false,t:Date.now()});p.conf.push({c:conf,ok,t:Date.now()});p.conf=p.conf.slice(-300);if(!p.days.includes(today()))p.days.push(today());
   if(wok!=null){p.und=p.und||{n:0,ok:0};p.und.n++;if(ok&&wok)p.und.ok++}
   const k=x.srsK||`${d}:${x.lvl}:${x.vi??''}`,e=p.srs.find(r=>r.k===k);
-  if(!ok){if(e){e.st=0;e.due=Date.now()+DAY}else p.srs.push({k,d,l:x.lvl,vi:x.vi??null,st:0,due:Date.now()+DAY})}
-  else if(x.srsK&&e){e.st++;if(e.st>=3)p.srs=p.srs.filter(r=>r!==e);else e.due=Date.now()+[1,3,7][e.st]*DAY}
+  if(!firstOk){if(e){e.st=0;e.due=Date.now()+DAY}else p.srs.push({k,d,l:x.lvl,vi:x.vi??null,st:0,due:Date.now()+DAY})}
+  else if(x.srsK&&e&&firstOk){e.st++;if(e.st>=3)p.srs=p.srs.filter(r=>r!==e);else e.due=Date.now()+[1,3,7][e.st]*DAY}
   LS.set(PK,p);
   $('#iO').innerHTML=d!=='wm'?optsHTML(x,true):'';
   const cm=ok?(conf>=80?'Ai fost sigur și ai avut dreptate. Exact asta înseamnă o încredere bine folosită.':conf<=40?'Ai avut dreptate, deși nu erai sigur. Uită-te la rezolvare: probabil știai mai mult decât credeai.':'Corect, cu încredere moderată.')
@@ -629,11 +672,12 @@ function pFeedback(){
   const hm=hu?`<p class="sm">Ai folosit ${hu} ${hu===1?'indiciu':'indicii'}${ok&&!P.queue?', așa că nivelul nu crește de data asta':''}.</p>`:'';
   const last=P.rs.slice(-10),mm=meta(last.map(r=>({conf:r.conf,ok:r.ok})));
   const sumMsg=!P.queue&&P.n%5===0?`<p class="sm"><b>Bilanț după ${P.n} itemi:</b> ${P.ok} corecte. Pe ultimii ${last.length}: încredere medie ${pct(mm.mc)}, acuratețe ${pct(mm.acc)}${Math.abs(mm.bias)<.1?': bine calibrat.':mm.bias>0?': ușoară supraîncredere.':': ușoară subîncredere.'}</p>`:'';
-  const ej=ok?'':`<div class="ej"><p class="sm"><b>De ce crezi că ai greșit?</b> Notează sincer: în câteva zile vei vedea tiparul în pagina de progres.</p><div class="chips" id="ejC">${ERR.map(([k2,l])=>`<button data-e="${k2}" aria-pressed="false">${l}</button>`).join('')}</div><p class="sm" id="ejT"></p></div>`;
+  const yw=!ok?whyWrong(x,x.sel):'';
+  const ej=firstOk?'':`<div class="ej"><p class="sm"><b>De ce crezi că ai greșit?</b> Notează sincer: în câteva zile vei vedea tiparul în pagina de progres.</p><div class="chips" id="ejC">${ERR.map(([k2,l])=>`<button data-e="${k2}" aria-pressed="false">${l}</button>`).join('')}</div><p class="sm" id="ejT"></p></div>`;
   const end=P.queue&&P.qi>=P.queue.length;
-  $('#iF').innerHTML=`<div class="fb ${ok?'good':'no'}"><h3>${ok?'Corect.':'Greșit.'}${lvMsg}</h3><p class="sm">${cm}</p>${wm?`<p class="sm"><b>${wm}</b></p>`:''}${hm}<div class="ex">${x.ex}</div>${sumMsg}${ej}<div class="row" style="margin-top:12px">${end?'<button class="btn" id="pE">Vezi rezultatul</button>':'<button class="btn" id="pN">Următorul</button><button class="btn ghost" id="pE">Termină</button>'}</div></div>`;
+  $('#iF').innerHTML=`<div class="fb ${ok?'good':'no'}"><h3>${ok?(x.first?'Corect, după indiciu.':'Corect.'):'Greșit.'}${lvMsg}</h3><p class="sm">${cm}</p>${wm?`<p class="sm"><b>${wm}</b></p>`:''}${hm}${yw?`<p><b>De ce nu e varianta ta:</b> ${esc(yw)}</p>`:''}<div class="ex">${x.ex}</div>${allWhy(x)}${sumMsg}${ej}<div class="row" style="margin-top:12px">${end?'<button class="btn" id="pE">Vezi rezultatul</button>':'<button class="btn" id="pN">Următorul</button><button class="btn ghost" id="pE">Termină</button>'}</div></div>`;
   if(!end)$('#pN').onclick=pNext;$('#pE').onclick=pSummary;
-  if(!ok)$('#ejC').querySelectorAll('button').forEach(b=>b.onclick=()=>{const q=loadP();if(x.ejI!=null)q.err.splice(x.ejI,1);q.err.push({e:b.dataset.e,d,t:Date.now()});q.err=q.err.slice(-300);x.ejI=q.err.length-1;LS.set(PK,q);
+  if(!firstOk)$('#ejC').querySelectorAll('button').forEach(b=>b.onclick=()=>{const q=loadP();if(x.ejI!=null)q.err.splice(x.ejI,1);q.err.push({e:b.dataset.e,d,t:Date.now()});q.err=q.err.slice(-300);x.ejI=q.err.length-1;LS.set(PK,q);
     $('#ejC').querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===b));$('#ejT').textContent=ERRT[b.dataset.e]});
   $('#iF').scrollIntoView({behavior:'smooth',block:'start'});
 }
