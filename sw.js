@@ -1,6 +1,6 @@
 // Service worker: aplicația merge și fără internet după prima vizită.
 // Strategie „rețeaua întâi”: actualizările ajung imediat; cache-ul e doar rezerva offline.
-const C = 'iqmeta-v3';
+const C = 'iqmeta-v3-2';
 self.addEventListener('install', e => e.waitUntil(
   caches.open(C).then(c => c.addAll(['./', 'index.html', 'manifest.webmanifest', 'icon.svg'])).then(() => self.skipWaiting())
 ));

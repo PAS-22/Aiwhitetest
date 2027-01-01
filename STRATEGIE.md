@@ -125,7 +125,8 @@ Model recomandat: **freemium**, adică testul gratuit și profunzimea plătită.
 1. ✅ **v1**: test adaptiv cu 20 de itemi, 5 domenii, scor metacognitiv, rezultat distribuibil.
 1. ✅ **v2**: mediu de învățare: rezolvări pas cu pas pentru fiecare întrebare, plan personal de dezvoltare, antrenament adaptiv cu feedback imediat la încredere, 9 lecții, pagină de progres cu serie zilnică.
 1. ✅ **v3**: indicii în trepte, „explică-ți singur”, jurnalul greșelilor, recapitulare spațiată, estimări 90%, provocarea zilei, duel, imagine de distribuit, aplicație instalabilă, raport săptămânal, 11 lecții.
-1. ✅ **v3.1** (acest repo): a doua încercare după indiciu, explicație pentru fiecare variantă greșită (din prototipul „Antrenor de logică”), două întrebări noi (procente, unghiul acelor ceasului), publicare pe GitHub Pages.
+1. ✅ **v3.1**: a doua încercare după indiciu, explicație pentru fiecare variantă greșită (din prototipul „Antrenor de logică”), două întrebări noi (procente, unghiul acelor ceasului), publicare pe GitHub Pages.
+1. ✅ **v3.2** (acest repo): prototipul „Antrenor de logică” e integrat complet în aplicație, ca mod de antrenament „Probleme ilustrate”: soluții desenate pas cu pas și „Explică-mi altfel”, cu tot fluxul de metacogniție (încredere, a doua încercare, recapitulare, jurnalul greșelilor, calibrare). Folderul separat `prototip/` a fost eliminat.
 2. Domeniu propriu + hosting (GitHub Pages sau Netlify, gratuit) + analytics care respectă GDPR (Plausible).
 3. Backend minim (Supabase sau Firebase) pentru colectarea anonimă a răspunsurilor, cu consimțământ.
 4. Plată (Stripe) pentru raportul complet.
