@@ -126,7 +126,8 @@ Model recomandat: **freemium**, adică testul gratuit și profunzimea plătită.
 1. ✅ **v2**: mediu de învățare: rezolvări pas cu pas pentru fiecare întrebare, plan personal de dezvoltare, antrenament adaptiv cu feedback imediat la încredere, 9 lecții, pagină de progres cu serie zilnică.
 1. ✅ **v3**: indicii în trepte, „explică-ți singur”, jurnalul greșelilor, recapitulare spațiată, estimări 90%, provocarea zilei, duel, imagine de distribuit, aplicație instalabilă, raport săptămânal, 11 lecții.
 1. ✅ **v3.1**: a doua încercare după indiciu, explicație pentru fiecare variantă greșită (din prototipul „Antrenor de logică”), două întrebări noi (procente, unghiul acelor ceasului), publicare pe GitHub Pages.
-1. ✅ **v3.2** (acest repo): prototipul „Antrenor de logică” e integrat complet în aplicație, ca mod de antrenament „Probleme ilustrate”: soluții desenate pas cu pas și „Explică-mi altfel”, cu tot fluxul de metacogniție (încredere, a doua încercare, recapitulare, jurnalul greșelilor, calibrare). Folderul separat `prototip/` a fost eliminat.
+1. ✅ **v3.2**: prototipul „Antrenor de logică” e integrat complet în aplicație, ca mod de antrenament „Probleme ilustrate”: soluții desenate pas cu pas și „Explică-mi altfel”, cu tot fluxul de metacogniție (încredere, a doua încercare, recapitulare, jurnalul greșelilor, calibrare). Folderul separat `prototip/` a fost eliminat.
+1. ✅ **v4** (acest repo): banca de probleme crește la 107 (100 noi, în 9 categorii) și apare **Testul de raționament** cu scor. Interpretarea de bază e gratuită, iar **interpretarea completă costă 19 lei, plată unică**. Deblocarea se face cu cod de acces; lipsesc încă plata online automată și serverul care trimite codurile.
 2. Domeniu propriu + hosting (GitHub Pages sau Netlify, gratuit) + analytics care respectă GDPR (Plausible).
 3. Backend minim (Supabase sau Firebase) pentru colectarea anonimă a răspunsurilor, cu consimțământ.
 4. Plată (Stripe) pentru raportul complet.
